@@ -152,7 +152,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 30px;font-size:13p
 @media(max-width:600px){header{gap:8px}nav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none;padding:8px 12px}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .lang{border:0;border-radius:99px;background:var(--soft);font:600 14px Sora;min-height:44px;min-width:52px;padding:0 12px}
-</style></head><body>
+</style><script>(function(){const f=()=>{const w=innerWidth,h=innerHeight,z=Math.min(w/1920,h/1000);document.documentElement.style.zoom=w>1920&&z>1.05?z.toFixed(3):""};f();addEventListener("resize",f)})()</script></head><body>
 <header>
  <a class="brand" href="#hoje"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#b0835a"/><path d="M0 0h16v16H0zM16 16h16v16H16z" fill="#eed9b6" opacity=".9"/><circle cx="16" cy="16" r="8" fill="#1d1a17"/><circle cx="16" cy="16" r="3" fill="#ff6a3d"/></svg>Lance Cego</a>
  <nav><a href="#hoje">Hoje</a><a href="#treino">Treinar</a><a href="#plano">Plano</a><a href="#progresso">Progresso</a><a href="#temas">Temas</a></nav>
@@ -224,7 +224,7 @@ function makeBoard(el){const B={el,flip:false,labels:true,onClick:null,
  return B}
 const B=makeBoard($('#board'));
 function drag(e,p,onDrop,onTap){const size=B.el.clientWidth/8,g=new Image();g.src=src(p);g.className='drag';g.style.width=g.style.height=size+'px';const sx=e.clientX,sy=e.clientY;let moved=false;
- const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!moved){moved=true;document.body.appendChild(g)}ev.preventDefault();g.style.left=ev.clientX-size/2+'px';g.style.top=ev.clientY-size/2+'px'};
+ const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!moved){moved=true;document.body.appendChild(g)}ev.preventDefault();const z=parseFloat(document.documentElement.style.zoom)||1;g.style.left=ev.clientX/z-size/2+'px';g.style.top=ev.clientY/z-size/2+'px'};
  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);g.remove();if(!moved)return onTap&&onTap();const el=document.elementFromPoint(ev.clientX,ev.clientY),q=el&&el.closest('#board .sq');onDrop(q?q.dataset.sq:null)};
  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 const setup=(flip,labels)=>{B.el.classList.remove('placing');B.flip=flip;B.labels=labels;B.build();blind(false);prompt('');cap('')};
@@ -405,20 +405,20 @@ X.open=(p,done)=>{let i=0,hit=0,tot=0,tmo;
  round();return()=>{clearTimeout(tmo);B.onClick=null}};
 // ---------- plan
 const MEM=[[3,8],[4,8],[4,7],[5,7],[5,6],[6,6],[7,6],[7,5],[8,5],[9,5],[10,5],[11,5]];
-const PHASES=[{w:[1,2],t:'Mapa do tabuleiro',g:'Saber onde fica cada casa sem pensar.',x:['Colunas e linhas nos 5 primeiros dias, antes das coordenadas','Coordenadas de brancas (semana 1 com rótulos, depois sem)','Cor das casas sem tabuleiro','Memória de posições reais com 3 a 4 peças','Trajetos curtos do cavalo (semana 2)'],m:'Meta: 20 coordenadas em 30 s e 90% na cor das casas.'},
+const PHASES=[{w:[1,2],t:'Mapa do tabuleiro',g:'Saber onde fica cada casa sem pensar.',x:['Colunas e linhas nos 5 primeiros dias, antes das coordenadas','Coordenadas de brancas (semana 1 com rótulos, depois sem)','Cor das casas sem tabuleiro','Memória de posições reais com 3 a 4 peças','Trajetos curtos do cavalo e primeiras diagonais (semana 2)'],m:'Meta: 20 coordenadas em 30 s e 90% na cor das casas.'},
  {w:[3,4],t:'Geometria',g:'Ver as linhas do tabuleiro: diagonais, saltos do cavalo e o lado das pretas.',x:['Coordenadas de pretas','Diagonais sem tabuleiro','Trajetos do cavalo de até 4 lances','Memória de posições reais com 4 a 5 peças'],m:'Meta: 20 coordenadas de pretas e trajetos no número mínimo de lances.'},
  {w:[5,8],t:'Peças na cabeça',g:'Seguir uma partida só pela notação e guardar posições.',x:['Aberturas às cegas: ler os lances e dizer onde estão as peças','Alcance das peças','Memória com 5 a 7 peças, e por notação a partir da semana 6','Trajetos sem rótulos; coordenadas com lado aleatório'],m:'Meta: acertar 3 de 3 perguntas numa abertura de 10 lances.'},
  {w:[9,12],t:'Jogo às cegas',g:'Jogar partidas inteiras de cabeça.',x:['Partida às cegas diária contra um bot fraco ou contra outra pessoa','Cavalo desviando das casas atacadas pela dama','Aberturas mais longas e memória com 8 a 11 peças'],m:'Meta final: uma partida inteira às cegas contra outra pessoa.'}];
 function plan(day){const w=Math.min(12,Math.ceil(day/7)),b=[],late=w>=9,mid=w>=6&&w<=8;
- if(day<=5)b.push({t:'lines',p:{secs:30,labels:day<=2,side:'w'},reps:3,min:3});
- b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:day<=5?1:late||mid?2:3,min:day<=5?1:late||mid?2:3});
- if(w<=5)b.push({t:'color',p:{secs:45},min:2});
- if(w>=3&&!late)b.push({t:'diag',p:{secs:45},min:2});
- if(w>=2)b.push({t:'tour',p:{rounds:3,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late},min:3});
+ if(day<=5)b.push({t:'lines',p:{secs:30,labels:day<=2,side:'w'},reps:4,min:4});
+ b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:day<=5?2:late||mid?2:3,min:day<=5?2:late||mid?2:3});
+ if(w<=5)b.push({t:'color',p:{secs:45},...(w<=4?{reps:2,min:3}:{min:2})});
+ if(w>=2&&!late)b.push({t:'diag',p:{secs:45},...(w===3||w===4?{reps:2,min:3}:{min:2})});
+ if(w>=2)b.push({t:'tour',p:{rounds:w<=4?4:3,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late},min:w<=4?4:3});
  if(w>=5&&!late)b.push({t:'reach',p:{rounds:w===5?4:3,pieces:w<=6?['N','B']:['N','B','R','Q','K'],labels:false},min:w===5?3:2});
  if(w>=5)b.push({t:'open',p:{plies:Math.min(24,8+(w-5)*2),ms:w<8?3200:2400,q:3,rounds:1},min:4});
  const[n0,sh]=MEM[w-1],n=Math.max(2,Math.min(16,n0+(S.boost||0)));
- b.push({t:'mem',p:{n,show:sh,rounds:late?2:w>=5?3:w===1?5:4,labels:w<=4},min:late?3:w>=5?4:w===1?8:7});
+ const r1=day<=5?6:7;b.push({t:'mem',p:{n,show:sh,rounds:late?2:w>=5?3:w===1?r1:w===2?5:4,labels:w<=4},min:late?3:w>=5?4:w===1?(day<=5?10:12):w===2?8:7});
  if(mid||late)b.push({t:'list',p:{n:Math.max(3,n-2),show:sh+6,rounds:1,labels:w<=7},min:2});
  if(late)b.push({t:'ext',p:{min:7},min:7});
  return{w,b}}
@@ -707,7 +707,7 @@ function makeBoard(el){const B={el,flip:false,labels:true,onClick:null,
  return B}
 const B=makeBoard($('#board'));
 function drag(e,p,onDrop,onTap){const size=B.el.clientWidth/8,g=new Image();g.src=src(p);g.className='drag';g.style.width=g.style.height=size+'px';const sx=e.clientX,sy=e.clientY;let moved=false;
- const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!moved){moved=true;document.body.appendChild(g)}ev.preventDefault();g.style.left=ev.clientX-size/2+'px';g.style.top=ev.clientY-size/2+'px'};
+ const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!moved){moved=true;document.body.appendChild(g)}ev.preventDefault();const z=parseFloat(document.documentElement.style.zoom)||1;g.style.left=ev.clientX/z-size/2+'px';g.style.top=ev.clientY/z-size/2+'px'};
  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);g.remove();if(!moved)return onTap&&onTap();const el=document.elementFromPoint(ev.clientX,ev.clientY),q=el&&el.closest('#board .sq');onDrop(q?q.dataset.sq:null)};
  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 const setup=(flip,labels)=>{B.el.classList.remove('placing');B.flip=flip;B.labels=labels;B.build();blind(false);prompt('');cap('')};
@@ -888,20 +888,20 @@ X.open=(p,done)=>{let i=0,hit=0,tot=0,tmo;
  round();return()=>{clearTimeout(tmo);B.onClick=null}};
 // ---------- plan
 const MEM=[[3,8],[4,8],[4,7],[5,7],[5,6],[6,6],[7,6],[7,5],[8,5],[9,5],[10,5],[11,5]];
-const PHASES=[{w:[1,2],t:'Map of the board',g:'Know where every square is without thinking.',x:['Files and ranks in the first 5 days, before coordinates','Coordinates as White (week 1 with labels, then without)','Square colors with no board','Memory of real positions with 3 to 4 pieces','Short knight routes (week 2)'],m:'Goal: 20 coordinates in 30 s and 90% on square colors.'},
+const PHASES=[{w:[1,2],t:'Map of the board',g:'Know where every square is without thinking.',x:['Files and ranks in the first 5 days, before coordinates','Coordinates as White (week 1 with labels, then without)','Square colors with no board','Memory of real positions with 3 to 4 pieces','Short knight routes and first diagonals (week 2)'],m:'Goal: 20 coordinates in 30 s and 90% on square colors.'},
  {w:[3,4],t:'Geometry',g:'See the lines of the board: diagonals, knight jumps and the Black side.',x:['Coordinates as Black','Diagonals with no board','Knight routes of up to 4 moves','Memory of real positions with 4 to 5 pieces'],m:'Goal: 20 coordinates as Black and routes in the minimum number of moves.'},
  {w:[5,8],t:'Pieces in your head',g:'Follow a game by notation alone and hold positions in memory.',x:['Blindfold openings: read the moves and say where the pieces are','Piece reach','Memory with 5 to 7 pieces, and by notation from week 6','Routes without labels; coordinates with a random side'],m:'Goal: answer 3 of 3 questions in a 10-move opening.'},
  {w:[9,12],t:'Blindfold play',g:'Play whole games in your head.',x:['A daily blindfold game against a weak bot or another person','Knight avoiding squares attacked by the queen','Longer openings and memory with 8 to 11 pieces'],m:'Final goal: a full blindfold game against another person.'}];
 function plan(day){const w=Math.min(12,Math.ceil(day/7)),b=[],late=w>=9,mid=w>=6&&w<=8;
- if(day<=5)b.push({t:'lines',p:{secs:30,labels:day<=2,side:'w'},reps:3,min:3});
- b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:day<=5?1:late||mid?2:3,min:day<=5?1:late||mid?2:3});
- if(w<=5)b.push({t:'color',p:{secs:45},min:2});
- if(w>=3&&!late)b.push({t:'diag',p:{secs:45},min:2});
- if(w>=2)b.push({t:'tour',p:{rounds:3,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late},min:3});
+ if(day<=5)b.push({t:'lines',p:{secs:30,labels:day<=2,side:'w'},reps:4,min:4});
+ b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:day<=5?2:late||mid?2:3,min:day<=5?2:late||mid?2:3});
+ if(w<=5)b.push({t:'color',p:{secs:45},...(w<=4?{reps:2,min:3}:{min:2})});
+ if(w>=2&&!late)b.push({t:'diag',p:{secs:45},...(w===3||w===4?{reps:2,min:3}:{min:2})});
+ if(w>=2)b.push({t:'tour',p:{rounds:w<=4?4:3,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late},min:w<=4?4:3});
  if(w>=5&&!late)b.push({t:'reach',p:{rounds:w===5?4:3,pieces:w<=6?['N','B']:['N','B','R','Q','K'],labels:false},min:w===5?3:2});
  if(w>=5)b.push({t:'open',p:{plies:Math.min(24,8+(w-5)*2),ms:w<8?3200:2400,q:3,rounds:1},min:4});
  const[n0,sh]=MEM[w-1],n=Math.max(2,Math.min(16,n0+(S.boost||0)));
- b.push({t:'mem',p:{n,show:sh,rounds:late?2:w>=5?3:w===1?5:4,labels:w<=4},min:late?3:w>=5?4:w===1?8:7});
+ const r1=day<=5?6:7;b.push({t:'mem',p:{n,show:sh,rounds:late?2:w>=5?3:w===1?r1:w===2?5:4,labels:w<=4},min:late?3:w>=5?4:w===1?(day<=5?10:12):w===2?8:7});
  if(mid||late)b.push({t:'list',p:{n:Math.max(3,n-2),show:sh+6,rounds:1,labels:w<=7},min:2});
  if(late)b.push({t:'ext',p:{min:7},min:7});
  return{w,b}}
