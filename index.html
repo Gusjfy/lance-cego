@@ -65,6 +65,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,14px) 6
 @keyframes flok{from{box-shadow:inset 0 0 0 200px rgba(60,194,180,.85)}}
 @keyframes flbad{0%{box-shadow:inset 0 0 0 200px rgba(229,72,77,.85)}30%{transform:translateX(-4%)}60%{transform:translateX(3%)}}
 #prompt{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;font:700 clamp(60px,15vw,150px)/1 Sora;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5);opacity:.88}
+#prompt>div{text-align:center}#prompt small{display:block;font-size:.3em;font-weight:600;margin-bottom:.15em}
 #prompt.bump{animation:bump .25s ease-out}
 @keyframes bump{from{transform:scale(1.35);opacity:0}}
 #blind{position:absolute;inset:0;z-index:6;display:none;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 35%,#3a2e25,#120e0b);color:#f6ede2;transition:background .2s}
@@ -140,6 +141,7 @@ input[type=color]{width:56px;height:44px;border:0;background:none;padding:0}
 .wa{background:#1f9d55;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
 table{border-collapse:collapse;width:100%}.btn.on{background:var(--ink);color:var(--bg)}.x{border:0;background:none;color:var(--mut);font-size:18px;min-width:32px;min-height:32px;padding:0 4px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
 .drag{position:fixed;z-index:60;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transform:scale(1.12)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;display:grid;place-items:center;padding:16px}.mbox{background:var(--card);border-radius:16px;padding:16px;max-width:420px;width:100%;display:grid;gap:12px;max-height:100%;overflow:auto}.mbox img{width:100%;max-height:62vh;object-fit:contain;border-radius:10px;background:#120d0a}.mbox .row{justify-content:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;z-index:50;animation:vin .25s}
 .conf{position:absolute;top:-10px;width:10px;height:14px;z-index:8;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
@@ -224,6 +226,7 @@ function drag(e,p,onDrop,onTap){const size=B.el.clientWidth/8,g=new Image();g.sr
 const setup=(flip,labels)=>{B.el.classList.remove('placing');B.flip=flip;B.labels=labels;B.build();blind(false);prompt('');cap('')};
 function prompt(t){const p=$('#prompt');p.textContent=t;p.classList.remove('bump');void p.offsetWidth;if(t)p.classList.add('bump')}
 const cap=t=>$('#cap').textContent=t;
+function prompt2(l,big){const p=$('#prompt');p.innerHTML=`<div><small>${esc(l)}</small>${esc(big)}</div>`;p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}
 function blind(on,q='',s=''){const b=$('#blind');b.classList.toggle('on',on);b.classList.remove('ok','bad');$('#bq').textContent=q;$('#bs').textContent=s}
 function blindFlash(ok){const b=$('#blind');b.classList.remove('ok','bad');void b.offsetWidth;b.classList.add(ok?'ok':'bad');setTimeout(()=>b.classList.remove('ok','bad'),280)}
 const panel=h=>{$('#panel').innerHTML=h};
@@ -231,9 +234,18 @@ const TB='<div><div class="tb"><i id="tbar"></i></div><div class="tl" id="tl"></
 function timer(sec,end){const t0=performance.now();let raf,dead=false;const loop=()=>{if(dead)return;const left=Math.max(0,sec-(performance.now()-t0)/1000);const b=$('#tbar'),l=$('#tl');if(b)b.style.width=left/sec*100+'%';if(l)l.textContent=Math.ceil(left)+' s';if(left<=0){dead=true;end()}else raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);return()=>{dead=true;cancelAnimationFrame(raf)}}
 const best=(k,v)=>{if(v>(S.best[k]||0)){S.best[k]=v;save();return true}return false};
 // ---------- exercises
-const EXN={coord:'Coordenadas',color:'Cor das casas',diag:'Diagonais',tour:'Trajeto do cavalo',reach:'Alcance das peças',open:'Aberturas às cegas',mem:'Memória visual',list:'Memória por notação',ext:'Partida às cegas'};
-const EXD={coord:'Aparece uma casa. Clique nela o mais rápido que puder.',color:'Sem tabuleiro: a casa é clara ou escura?',diag:'Sem tabuleiro: as duas casas estão na mesma diagonal?',reach:'Imagine a peça na casa e marque todas as casas que ela ataca no tabuleiro vazio.',tour:'Leve o cavalo de uma casa a outra pelo caminho mais curto, sem ver a peça.',open:'Os lances de uma abertura real aparecem um a um, só em texto. Depois, responda onde estão as peças.',mem:'Memorize uma posição tirada de aberturas e partidas reais. As peças somem e você recoloca cada uma.',list:'Leia a lista de peças, que depois some. Monte a posição só pela notação.',ext:'Uma partida real sem olhar o tabuleiro.'};
+const EXN={lines:'Colunas e linhas',coord:'Coordenadas',color:'Cor das casas',diag:'Diagonais',tour:'Trajeto do cavalo',reach:'Alcance das peças',open:'Aberturas às cegas',mem:'Memória visual',list:'Memória por notação',ext:'Partida às cegas'};
+const EXD={lines:'Aparece uma coluna (letra) ou uma linha (número). Clique em qualquer casa dela.',coord:'Aparece uma casa. Clique nela o mais rápido que puder.',color:'Sem tabuleiro: a casa é clara ou escura?',diag:'Sem tabuleiro: as duas casas estão na mesma diagonal?',reach:'Imagine a peça na casa e marque todas as casas que ela ataca no tabuleiro vazio.',tour:'Leve o cavalo de uma casa a outra pelo caminho mais curto, sem ver a peça.',open:'Os lances de uma abertura real aparecem um a um, só em texto. Depois, responda onde estão as peças.',mem:'Memorize uma posição tirada de aberturas e partidas reais. As peças somem e você recoloca cada uma.',list:'Leia a lista de peças, que depois some. Monte a posição só pela notação.',ext:'Uma partida real sem olhar o tabuleiro.'};
 const X={};
+X.lines=(p,done)=>{const flip=p.side==='b'||(p.side==='r'&&Math.random()<.5);setup(flip,p.labels);
+ let sc=0,ms=0,t=null,on=false,stop;const isR=x=>/\d/.test(x);
+ panel(`<h3>Colunas e linhas</h3><p class="sub">${EXD.lines} Você está de ${flip?'pretas':'brancas'}${p.labels?'':', sem rótulos'}.</p>${TB}<div class="stats"><b id="sc">0</b>acertos <span id="ms">0 erros</span></div><button class="go" id="st">Começar (${p.secs} s)</button>`);
+ cap(flip?'Pretas embaixo':'Brancas embaixo');
+ const next=()=>{let n;do n=Math.random()<.5?F[rnd(8)]:String(1+rnd(8));while(n===t);t=n;prompt2(isR(n)?'linha':'coluna',n)};
+ B.onClick=s=>{if(!on)return;const ok=isR(t)?s[1]===t:s[0]===t;if(ok){sc++;[...Array(8)].forEach((_,i)=>B.flash(isR(t)?F[i]+t:t+(i+1),'ok'));beep(1);next()}else{ms++;B.flash(s,'bad');beep(0)}$('#sc').textContent=sc;$('#ms').textContent=pl(ms,'erro','erros')};
+ $('#st').onclick=()=>{$('#st').remove();on=true;next();stop=timer(p.secs,end)};
+ function end(){on=false;B.onClick=null;prompt('');done({t:'lines',score:sc,acc:sc/Math.max(1,sc+ms),line:`${pl(sc,'acerto','acertos')}, ${pl(ms,'erro','erros')} em ${p.secs} s`,rx:{x:'lines',side:flip?'b':'w',secs:p.secs,labels:!!p.labels},rv:sc})}
+ return()=>{on=false;stop&&stop();B.onClick=null}};
 X.coord=(p,done)=>{const flip=p.side==='b'||(p.side==='r'&&Math.random()<.5);setup(flip,p.labels);
  let sc=0,ms=0,t=null,on=false,stop;
  panel(`<h3>Coordenadas</h3><p class="sub">${EXD.coord} Você está de ${flip?'pretas':'brancas'}${p.labels?'':', sem rótulos'}.</p>${TB}<div class="stats"><b id="sc">0</b>acertos <span id="ms">0 erros</span></div><button class="go" id="st">Começar (${p.secs} s)</button>`);
@@ -241,7 +253,7 @@ X.coord=(p,done)=>{const flip=p.side==='b'||(p.side==='r'&&Math.random()<.5);set
  const next=()=>{let n;do n=rsq();while(n===t);t=n;prompt(n)};
  B.onClick=s=>{if(!on)return;if(s===t){sc++;B.flash(s,'ok');beep(1);next()}else{ms++;B.flash(s,'bad');beep(0)}$('#sc').textContent=sc;$('#ms').textContent=pl(ms,'erro','erros')};
  $('#st').onclick=()=>{$('#st').remove();on=true;next();stop=timer(p.secs,end)};
- function end(){on=false;B.onClick=null;prompt('');const k='coord'+(flip?'B':'W')+p.secs;const rec=best(k,sc);done({t:'coord',score:sc,acc:sc/Math.max(1,sc+ms),line:`${pl(sc,'acerto','acertos')}, ${pl(ms,'erro','erros')} em ${p.secs} s`,rec})}
+ function end(){on=false;B.onClick=null;prompt('');const k='coord'+(flip?'B':'W')+p.secs;const rec=best(k,sc);done({t:'coord',score:sc,acc:sc/Math.max(1,sc+ms),line:`${pl(sc,'acerto','acertos')}, ${pl(ms,'erro','erros')} em ${p.secs} s`,rec,rx:{x:'coord',side:flip?'b':'w',secs:p.secs,labels:!!p.labels},rv:sc})}
  return()=>{on=false;stop&&stop();B.onClick=null}};
 function quiz(o,done){setup(false,true);blind(true,'Pronto?','Use os botões ou o teclado');
  let cur,sc=0,ms=0,on=false,stop;
@@ -252,7 +264,7 @@ function quiz(o,done){setup(false,true);blind(true,'Pronto?','Use os botões ou 
  const kd=e=>{const i=o.opts.findIndex(x=>x.k.includes(e.key));if(i>=0&&on){e.preventDefault();ans(i)}};
  addEventListener('keydown',kd);
  $('#st').onclick=()=>{$('#st').remove();$$('.opt').forEach(b=>b.disabled=false);on=true;ask();stop=timer(o.secs,end)};
- function end(){on=false;removeEventListener('keydown',kd);blind(true,'Tempo!');const rec=best(o.bk,sc);done({t:o.t,score:sc,acc:sc/Math.max(1,sc+ms),line:`${pl(sc,'acerto','acertos')}, ${pl(ms,'erro','erros')} em ${o.secs} s`,rec})}
+ function end(){on=false;removeEventListener('keydown',kd);blind(true,'Tempo!');const rec=best(o.bk,sc);done({t:o.t,score:sc,acc:sc/Math.max(1,sc+ms),line:`${pl(sc,'acerto','acertos')}, ${pl(ms,'erro','erros')} em ${o.secs} s`,rec,rx:{x:o.t,secs:o.secs},rv:sc})}
  return()=>{on=false;stop&&stop();removeEventListener('keydown',kd)}}
 const light=s=>{const[f,r]=fr(s);return(f+r)%2===1};
 X.color=(p,done)=>quiz({t:'color',bk:'color',title:'Cor das casas',sub:EXD.color+' Dica: a1 é escura; some coluna e linha.',secs:p.secs,opts:[{l:'Clara',v:true,k:['ArrowLeft','c','C'],kl:'← ou C'},{l:'Escura',v:false,k:['ArrowRight','e','E'],kl:'→ ou E'}],gen:()=>{const s=rsq(),a=light(s);return{q:s,a,why:s+' é '+(a?'clara':'escura')}}},done);
@@ -270,7 +282,7 @@ X.reach=(p,done)=>{let i=0,hit=0,tot=0,mk;const res=[];
   $('#ck').onclick=()=>{B.onClick=null;B.unmark();B.put(s,'w'+t);let h=0,w=0;tg.forEach(x=>{if(sel.has(x)){h++;B.q(x).classList.add('ok')}else B.q(x).classList.add('miss')});sel.forEach(x=>{if(!tg.includes(x)){w++;B.q(x).classList.add('bad')}});
    hit+=h;tot+=tg.length+w;beep(h===tg.length&&!w);i++;
    panel(`<h3>${h===tg.length&&!w?'Perfeito!':'Quase'}</h3><div class="res"><b>${h}/${tg.length}</b> casas certas${w?`, ${w} a mais`:''}</div><p class="sub">Verde: acertou. Contorno vermelho: faltou. Vermelho: não era ataque.</p><button class="go" id="nx">${i<p.rounds?'Próxima':'Concluir'}</button>`);
-   $('#nx').onclick=()=>i<p.rounds?round():done({t:'reach',score:hit,acc:hit/Math.max(1,tot),line:`${Math.round(hit/Math.max(1,tot)*100)}% de precisão em ${p.rounds} peças`})}};
+   $('#nx').onclick=()=>i<p.rounds?round():done({t:'reach',score:hit,acc:hit/Math.max(1,tot),rx:{x:'reach',labels:!!p.labels},rv:Math.round(hit/Math.max(1,tot)*100),line:`${Math.round(hit/Math.max(1,tot)*100)}% de precisão em ${p.rounds} peças`})}};
  round();return()=>{B.onClick=null}};
 function genPos(n){const pos={},used=new Set();const place=(p)=>{let s;do s=rsq();while(used.has(s)||(p[1]==='P'&&(s[1]==='1'||s[1]==='8')));used.add(s);pos[s]=p};
  if(n>=2){place('wK');place('bK')}else place(pick(['wK','bK']));
@@ -299,7 +311,7 @@ X.mem=(p,done,list)=>{let i=0,cor=0,tot=0,stop;const res=[];
   const check=()=>{B.onClick=null;B.el.classList.remove('placing');B.clear();let c=0,w=0;items.forEach(([s,pc])=>{if(placed[s]===pc){c++;B.put(s,pc);B.q(s).classList.add('ok')}else{B.put(s,pc,'ghost pop');B.q(s).classList.add('miss')}});Object.keys(placed).forEach(s=>{if(placed[s]!==pos[s]){w++;B.q(s).classList.add('bad');if(!pos[s])B.put(s,placed[s],'ghost')}});
    cor+=c;tot+=n+Object.keys(placed).filter(s=>!pos[s]).length;i++;beep(c===n&&!w);
    panel(`<h3>${c===n&&!w?'Posição perfeita!':c>=n*.7?'Muito bem':'Continue firme'}</h3><div class="res"><b>${c}/${n}</b> peças certas${w?`, ${w} casas erradas`:''}</div><p class="sub">Posição real: ${esc(RP.src)}. Peças apagadas com contorno vermelho: onde estavam as que faltaram.</p><button class="go" id="nx">${i<p.rounds?'Próxima posição':'Concluir'}</button>`);
-   $('#nx').onclick=()=>{if(i<p.rounds)return round();const acc=cor/Math.max(1,tot);if(acc>=.9)best(list?'list':'mem',p.n);done({t:list?'list':'mem',score:cor,acc,n:p.n,line:`${Math.round(acc*100)}% de precisão com ${p.n} peças`})}};
+   $('#nx').onclick=()=>{if(i<p.rounds)return round();const acc=cor/Math.max(1,tot);if(acc>=.9)best(list?'list':'mem',p.n);done({t:list?'list':'mem',score:cor,acc,n:p.n,rx:{x:list?'list':'mem',show:p.show},rv:acc>=.9?p.n:0,line:`${Math.round(acc*100)}% de precisão com ${p.n} peças`})}};
  };round();return()=>{stop&&stop();B.onClick=null}};
 X.list=(p,done)=>X.mem(p,done,true);
 X.ext=(p,done)=>{setup(false,false);blind(true,'Tabuleiro na cabeça','Partida às cegas');
@@ -366,7 +378,7 @@ X.tour=(p,done)=>{let i=0,sU=0,sM=0,errs=0;
   const fin=ok=>{B.onClick=null;B.unmark();(ok?[]:path).forEach(s=>B.q(s).classList.add('sel'));B.put(a,'wN','ghost pop');B.put(b,'wN');B.q(b).classList.add('ok');if(q)B.put(q,'bQ');
    sU+=ok?used:d*2;sM+=d;errs+=er;i++;beep(ok&&used===d);
    panel(`<h3>${ok?used===d?'Caminho mínimo!':'Chegou!':'Caminho mais curto'}</h3><div class="res"><b>${ok?used:'–'}</b> lances (mínimo ${d})${er?`, ${pl(er,'clique inválido','cliques inválidos')}`:''}</div><p class="sub">${ok?'':'Em laranja: '+path.join(' → ')}</p><button class="go" id="nx">${i<p.rounds?'Próximo':'Concluir'}</button>`);
-   $('#nx').onclick=()=>i<p.rounds?round():done({t:'tour',score:sM,acc:sM/Math.max(1,sU),line:`${Math.round(sM/Math.max(1,sU)*100)}% de eficiência em ${p.rounds} trajetos, ${pl(errs,'erro','erros')}`})};
+   $('#nx').onclick=()=>i<p.rounds?round():done({t:'tour',score:sM,acc:sM/Math.max(1,sU),rx:{x:'tour',labels:!!p.labels,queen:!!p.queen},rv:Math.round(sM/Math.max(1,sU)*100),line:`${Math.round(sM/Math.max(1,sU)*100)}% de eficiência em ${p.rounds} trajetos, ${pl(errs,'erro','erros')}`})};
   B.onClick=s=>{const[f1,r1]=fr(cur),[f2,r2]=fr(s);if(Math.abs(f1-f2)*Math.abs(r1-r2)!==2||forb.has(s)){er++;B.flash(s,'bad');beep(0);$('#er').textContent=pl(er,'clique inválido','cliques inválidos')+(forb.has(s)?' (essa casa é atacada pela dama)':'');return}
    used++;cur=s;B.flash(s,'ok');beep(1);$('#sc').textContent=used;if(s===b)fin(true)};
   $('#gv').onclick=()=>fin(false)};
@@ -384,17 +396,18 @@ X.open=(p,done)=>{let i=0,hit=0,tot=0,tmo;
    nextQ()};
   const reveal=()=>{B.labels=true;B.el.classList.remove('nolab');Object.entries(st.pos).forEach(([s,pc],k)=>setTimeout(()=>B.put(s,pc),k*25));asked.forEach(([s,ok])=>B.q(s).classList.add(ok?'ok':'bad'));cap(`${L.n} após ${Math.ceil(mv.length/2)} lances`);i++;
    panel(`<h3>Posição final</h3><div class="res"><b>${asked.filter(x=>x[1]).length}/${asked.length}</b> respostas certas</div><p class="sub">${mv.map((x,j)=>j%2?ptSan(x):`${j/2+1}. ${ptSan(x)}`).join(' ')}</p><button class="go" id="nx">${i<p.rounds?'Próxima abertura':'Concluir'}</button>`);
-   $('#nx').onclick=()=>i<p.rounds?round():done({t:'open',score:hit,acc:hit/Math.max(1,tot),line:`${hit} de ${tot} respostas certas com ${mv.length} lances`})};
+   $('#nx').onclick=()=>i<p.rounds?round():done({t:'open',score:hit,acc:hit/Math.max(1,tot),rx:{x:'open',plies:p.plies},rv:Math.round(hit/Math.max(1,tot)*100),line:`${hit} de ${tot} respostas certas com ${mv.length} lances`})};
   };
  round();return()=>{clearTimeout(tmo);B.onClick=null}};
 // ---------- plan
 const MEM=[[3,8],[4,8],[4,7],[5,7],[5,6],[6,6],[7,6],[7,5],[8,5],[9,5],[10,5],[11,5]];
-const PHASES=[{w:[1,2],t:'Mapa do tabuleiro',g:'Saber onde fica cada casa sem pensar.',x:['Coordenadas de brancas (semana 1 com rótulos, depois sem)','Cor das casas sem tabuleiro','Memória de posições reais com 3 a 4 peças','Trajetos curtos do cavalo (semana 2)'],m:'Meta: 20 coordenadas em 30 s e 90% na cor das casas.'},
+const PHASES=[{w:[1,2],t:'Mapa do tabuleiro',g:'Saber onde fica cada casa sem pensar.',x:['Colunas e linhas nos 5 primeiros dias, antes das coordenadas','Coordenadas de brancas (semana 1 com rótulos, depois sem)','Cor das casas sem tabuleiro','Memória de posições reais com 3 a 4 peças','Trajetos curtos do cavalo (semana 2)'],m:'Meta: 20 coordenadas em 30 s e 90% na cor das casas.'},
  {w:[3,4],t:'Geometria',g:'Ver as linhas do tabuleiro: diagonais, saltos do cavalo e o lado das pretas.',x:['Coordenadas de pretas','Diagonais sem tabuleiro','Trajetos do cavalo de até 4 lances','Memória de posições reais com 4 a 5 peças'],m:'Meta: 20 coordenadas de pretas e trajetos no número mínimo de lances.'},
  {w:[5,8],t:'Peças na cabeça',g:'Seguir uma partida só pela notação e guardar posições.',x:['Aberturas às cegas: ler os lances e dizer onde estão as peças','Alcance das peças','Memória com 5 a 7 peças, e por notação a partir da semana 6','Trajetos sem rótulos; coordenadas com lado aleatório'],m:'Meta: acertar 3 de 3 perguntas numa abertura de 10 lances.'},
  {w:[9,12],t:'Jogo às cegas',g:'Jogar partidas inteiras de cabeça.',x:['Partida às cegas diária contra um bot fraco ou contra outra pessoa','Cavalo desviando das casas atacadas pela dama','Aberturas mais longas e memória com 8 a 11 peças'],m:'Meta final: uma partida inteira às cegas contra outra pessoa.'}];
 function plan(day){const w=Math.min(12,Math.ceil(day/7)),b=[],late=w>=9,mid=w>=6&&w<=8;
- b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:late||mid?2:3,min:late||mid?2:3});
+ if(day<=5)b.push({t:'lines',p:{secs:30,labels:day<=2,side:'w'},reps:3,min:3});
+ b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:day<=5?1:late||mid?2:3,min:day<=5?1:late||mid?2:3});
  if(w<=5)b.push({t:'color',p:{secs:45},min:2});
  if(w>=3&&!late)b.push({t:'diag',p:{secs:45},min:2});
  if(w>=2)b.push({t:'tour',p:{rounds:3,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late},min:3});
@@ -411,7 +424,12 @@ function streak(){let k=today();if(!S.done[k])k=addDays(k,-1);let n=0;while(S.do
 const phaseOf=w=>PHASES.find(p=>w>=p.w[0]&&w<=p.w[1]);
 // ---------- runner
 let R=null,STOP=null;
-function run(t,p,cb){STOP&&STOP();STOP=X[t](p,r=>{STOP=null;cb(r)})}
+function recKey(rx){return Object.keys(rx).sort().map(k=>k+':'+rx[k]).join('|')}
+function rec(rx,v){S.rec=S.rec||{};const k=recKey(rx),o=S.rec[k];if(v>0&&(!o||v>o.v)){S.rec[k]={rx,v,d:today()};save();return true}return false}
+const recOf=rx=>((S.rec||{})[recKey(rx)]||{}).v||0;
+function recDesc(rx){const a=[];if(rx.side)a.push(rx.side==='b'?'pretas':'brancas');if(rx.secs)a.push(rx.secs+' s');if(rx.labels===true)a.push('com rótulos');if(rx.labels===false)a.push('sem rótulos');if(rx.show)a.push(rx.show+' s para memorizar');if(rx.plies)a.push(rx.plies+' lances');if(rx.queen)a.push('com dama');return a.join(' · ')}
+function recVal(rx,v){return['mem','list'].includes(rx.x)?pl(v,'peça','peças'):['reach','tour','open'].includes(rx.x)?v+'%':pl(v,'acerto','acertos')}
+function run(t,p,cb){STOP&&STOP();STOP=X[t](p,r=>{STOP=null;if(r.rx){r.rec=rec(r.rx,r.rv)||false;r.best=recOf(r.rx)}cb(r)})}
 function startRoutine(){const d=planDay();R={d,...plan(d),i:0,rep:0,out:[],t0:Date.now()};location.hash='treino';step()}
 function step(){const bl=R.b[R.i];run(bl.t,bl.p,r=>{R.rep++;R.out.push(r);
  const more=bl.reps&&R.rep<bl.reps,last=!more&&R.i===R.b.length-1;
@@ -423,20 +441,21 @@ function finish(){const k=today(),first=!S.done[k],old=S.done[k]||{},nm2=dayMetr
  const m={...om};Object.keys(nm2).forEach(x=>{m[x]=x==='ma'&&(nm2.mn||0)<(om.mn||0)?om.ma:Math.max(om[x]||0,nm2[x])});if((nm2.mn||0)>(om.mn||0))m.ma=nm2.ma;m.min=(om.min||0)+mins;
  S.done[k]={day:old.day||R.d,r:old.r||R.out.map(x=>x.line),m};const st=streak();best('streak',st);save();chip();
  setup(false,true);blind(true,st+(st===1?' dia':' dias'),first?'de sequência. Volte amanhã!':'Você já tinha treinado hoje. Bônus contado!');confetti();
- panel(`<h3>Dia ${R.d} concluído!</h3><p class="sub">${R.out.map(x=>esc(x.line)).join('<br>')}</p><a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">Compartilhar progresso no WhatsApp</a><button class="btn" id="hm">Voltar para Hoje</button>`);
+ panel(`<h3>Dia ${R.d} concluído!</h3><p class="sub">${R.out.map(x=>esc(x.line)).join('<br>')}</p><button class="btn wa" id="shf">Compartilhar progresso</button><button class="btn" id="hm">Voltar para Hoje</button>`);$('#shf').onclick=shareOpen;
  $('#hm').onclick=()=>location.hash='hoje';R=null}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const bw=$('#bw');for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=rnd(100)+'%';c.style.background=pick(['#ff6a3d','#ffc15c','#3cc2b4',S.theme.l,S.theme.d]);c.style.animationDelay=rnd(500)+'ms';bw.appendChild(c);setTimeout(()=>c.remove(),2300)}}
 // ---------- free training
-function free(){STOP&&STOP();R=null;setup(false,S.theme.coords);blind(false);cap('Treino livre');
+function free(){STOP&&STOP();R=null;setup(false,S.theme.coords);blind(false);cap('Treino livre');const FS=S.free||{};
  panel(`<h3>Treino livre</h3><p class="sub">Escolha um exercício. O treino do dia fica na aba Hoje.</p>
  <label>Exercício<select id="fx">${Object.keys(EXN).filter(k=>k!=='ext').map(k=>`<option value="${k}">${EXN[k]}</option>`).join('')}</select></label>
  <div class="row"><label style="flex:1">Lado<select id="fs"><option value="w">Brancas</option><option value="b">Pretas</option><option value="r">Aleatório</option></select></label><label style="flex:1">Rótulos<select id="fl"><option value="1">Com</option><option value="0">Sem</option></select></label></div>
  <div class="row"><label style="flex:1">Peças (memória) ou lances<select id="fn">${[2,3,4,5,6,7,8,9,10,12,14,16].map(n=>`<option${n===5?' selected':''}>${n}</option>`).join('')}</select></label><label style="flex:1">Segundos<select id="ft">${[3,4,5,6,8,10,15,20,30,45,60].map(n=>`<option${n===30?' selected':''}>${n}</option>`).join('')}</select></label></div>
  <p class="note" id="fd"></p><button class="go" id="fg">Começar</button>`);
- const desc=()=>$('#fd').textContent=EXD[$('#fx').value];$('#fx').onchange=desc;desc();
+ ['fx','fs','fl','fn','ft'].forEach(id=>{const el=$('#'+id);if(FS[id]!=null&&[...el.options].some(o=>o.value==FS[id]))el.value=FS[id];el.addEventListener('change',()=>{S.free={...(S.free||{}),[id]:el.value};save()})});
+ const desc=()=>$('#fd').textContent=EXD[$('#fx').value];$('#fx').addEventListener('change',desc);desc();
  $('#fg').onclick=()=>{const t=$('#fx').value,s=+$('#ft').value,n=+$('#fn').value,lab=$('#fl').value==='1';
-  const p={coord:{secs:s,labels:lab,side:$('#fs').value},color:{secs:s},diag:{secs:s},reach:{rounds:5,pieces:['N','B','R','Q','K'],labels:lab},tour:{rounds:3,labels:lab,min:2,max:5,queen:n>=8},open:{plies:Math.max(6,Math.min(24,n*2)),ms:2800,q:3,rounds:2},mem:{n,show:Math.min(s,20),rounds:3,labels:lab},list:{n,show:Math.min(s,30),rounds:3,labels:lab}}[t];
-  const again=()=>run(t,p,r=>{panel(`<h3>${EXN[t]}</h3><div class="res"><b>${esc(r.line.split(' ')[0])}</b> ${esc(r.line.split(' ').slice(1).join(' '))}${r.rec?'<br>Novo recorde!':''}</div><div class="row"><button class="go" id="ag">De novo</button><button class="btn" id="ch">Outro exercício</button></div>`);$('#ag').onclick=again;$('#ch').onclick=free});again()}}
+  const p={lines:{secs:s,labels:lab,side:$('#fs').value},coord:{secs:s,labels:lab,side:$('#fs').value},color:{secs:s},diag:{secs:s},reach:{rounds:5,pieces:['N','B','R','Q','K'],labels:lab},tour:{rounds:3,labels:lab,min:2,max:5,queen:n>=8},open:{plies:Math.max(6,Math.min(24,n*2)),ms:2800,q:3,rounds:2},mem:{n,show:Math.min(s,20),rounds:3,labels:lab},list:{n,show:Math.min(s,30),rounds:3,labels:lab}}[t];
+  const again=()=>run(t,p,r=>{panel(`<h3>${EXN[t]}</h3><div class="res"><b>${esc(r.line.split(' ')[0])}</b> ${esc(r.line.split(' ').slice(1).join(' '))}${r.rec?'<br>Novo recorde!':''}</div>${r.rx&&r.best?`<p class="sub">Seu recorde nesta configuração: <b>${esc(recVal(r.rx,r.best))}</b> (${esc(recDesc(r.rx))})</p>`:''}<div class="row"><button class="go" id="ag">De novo</button><button class="btn" id="ch">Outro exercício</button></div>`);$('#ag').onclick=again;$('#ch').onclick=free});again()}}
 // ---------- views
 function chip(){const s=streak();$('#chipn').textContent=s;$('#chip').classList.toggle('off',!S.done[today()]);$('#chip').title=s+' dias seguidos'}
 function vHoje(){const d=planDay(),{w,b}=plan(d),ph=phaseOf(w),ok=!!S.done[today()],s=streak();
@@ -447,8 +466,8 @@ function vHoje(){const d=planDay(),{w,b}=plan(d),ph=phaseOf(w),ok=!!S.done[today
  <div class="card" style="text-align:center"><svg class="flame" viewBox="0 0 24 28" style="${ok?'':'filter:grayscale(1);opacity:.45'}"><path d="M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 4 0-4-1-7 2-11z" fill="#ff6a3d"/><path d="M12 14c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 1 2 0-2 0-3 1-5z" fill="#ffc15c"/></svg>
  <div class="num" style="font-size:52px">${s}</div><p class="sub" style="margin:0">${s===1?'dia seguido':'dias seguidos'}${ok?'':s?' · treine hoje para não perder':''}</p>
  <div class="week">${wk.map(k=>{const[y,m,dd]=k.split('-').map(Number);return`<div><i class="${S.done[k]?'d':''} ${k===t?'t':''}"${k>t?' style="opacity:.45"':''}></i>${DN[new Date(y,m-1,dd).getDay()]}</div>`}).join('')}</div>
- <a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">Compartilhar progresso no WhatsApp</a></div></div>`;
- $('#gs').onclick=startRoutine;const hn=$('#hn');if(hn)hn.onchange=e=>{S.name=e.target.value.trim().slice(0,30);save()}}
+ <button class="btn wa" id="shr">Compartilhar progresso</button></div></div>`;
+ $('#gs').onclick=startRoutine;$('#shr').onclick=shareOpen;const hn=$('#hn');if(hn)hn.onchange=e=>{S.name=e.target.value.trim().slice(0,30);save()}}
 function vPlano(){$('#v-plano').innerHTML=`<h2>Plano de 12 semanas para jogar às cegas</h2><p class="sub" style="max-width:70ch">Vinte minutos por dia, sempre na mesma ordem: aquecer o mapa do tabuleiro, treinar geometria, memorizar posições e, no fim, jogar. O app avança um dia de plano a cada treino concluído, então um dia perdido não pula conteúdo. A memória se ajusta sozinha: acertou 90% ou mais, ganha uma peça; ficou abaixo de 60%, perde uma.</p>
  <div class="tl2"></div><div class="row note" style="justify-content:space-between"><span>Semana 1</span><span>Semana 12</span></div>
  <div class="phases">${PHASES.map(p=>`<div class="card"><p class="phase">Semanas ${p.w[0]} a ${p.w[1]}</p><h3>${p.t}</h3><p class="sub" style="margin:0">${p.g}</p><ul>${p.x.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">${p.m}</p></div>`).join('')}</div>
@@ -459,6 +478,37 @@ function hist(n){return Object.keys(S.done).sort().slice(-n).map(k=>{const m=S.d
 function shareCode(){const c={h:hist(14),n:S.name||'Eu',s:streak(),b:S.best.streak||0,d:doneDays(),c:Math.max(S.best.coordW30||0,S.best.coordB30||0),m:S.best.mem||0,t:today()};return'LC1.'+btoa(unescape(encodeURIComponent(JSON.stringify(c))))}
 function shareText(){const s=streak();return`♟ ${S.name||'Eu'} no Lance Cego: ${s} ${s===1?'dia':'dias'} seguidos, dia ${doneDays()} de 84 do plano. Recorde de coordenadas: ${Math.max(S.best.coordW30||0,S.best.coordB30||0)} em 30 s. Memória: ${S.best.mem||0} peças. Bora treinar também? 🔥\nTreine em: ${APP}\nMeu código para comparar (cole no app, na aba Progresso): ${shareCode()}`}
 const waLink=()=>'https://wa.me/?text='+encodeURIComponent(shareText());
+
+const ST={streak:n=>n===1?'dia seguido':'dias seguidos',day:(d,w)=>`dia ${d} de 84 · semana ${w}`,coord:'Coordenadas (melhor rodada)',mem:'Memória (peças a 90%)',min:'Tempo treinado',today:'Treino de hoje',cta:'treinando xadrez às cegas',dn:['D','S','T','Q','Q','S','S'],alt:'Imagem para Stories',share:'Compartilhar',dl:'Baixar imagem',close:'Fechar',note:'No celular, toque em Compartilhar e escolha Instagram → Stories. Se não aparecer, baixe a imagem e poste pelo Instagram.',noshare:'Este navegador não compartilha imagens direto. Use “Baixar imagem”.',fail:'Não deu para compartilhar. Use “Baixar imagem”.',title:'Compartilhar progresso',wa:'Enviar no WhatsApp',copy:'Copiar mensagem',stories:'Imagem para os Stories',back:'Voltar',copied:'Mensagem copiada',nocopy:'Não deu para copiar; selecione o texto e copie.'};
+function storyData(){const ks=Object.keys(S.done).sort(),ms=ks.map(k=>S.done[k].m||{}),first=f=>{const m=ms.find(m=>m[f]);return m?m[f]:0},mx=f=>Math.max(0,...ms.map(m=>m[f]||0)),td=S.done[today()];
+ return{s:streak(),d:doneDays()||1,c0:first('c'),c1:mx('c'),m0:first('mn'),m1:mx('mn'),tot:ms.reduce((a,m)=>a+(m.min||0),0),lines:td&&Array.isArray(td.r)?td.r.slice(0,4):[]}}
+async function storyImg(){const D=storyData(),W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ try{await Promise.all([document.fonts.load('700 80px Sora'),document.fonts.load('600 40px Sora'),document.fonts.load('500 40px Inter')])}catch(e){}
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b2019');bg.addColorStop(1,'#120d0a');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const q=W/8;for(let r=0;r<8;r++)for(let f=0;f<8;f++){g.fillStyle=(r+f)%2?'rgba(176,131,90,.16)':'rgba(238,217,182,.08)';g.fillRect(f*q,r*q,q,q)}
+ const fd=g.createLinearGradient(0,0,0,W+40);fd.addColorStop(0,'rgba(18,13,10,.15)');fd.addColorStop(1,'#16100c');g.fillStyle=fd;g.fillRect(0,0,W,W+40);
+ g.textAlign='center';g.fillStyle='#f1e9df';g.font='700 58px Sora';g.fillText('Lance Cego',W/2,140);
+ const lit=!!S.done[today()];g.save();g.translate(W/2-140,215);g.scale(11.7,11.7);g.globalAlpha=lit?1:.4;g.fillStyle='#ff6a3d';g.fill(new Path2D('M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 4 0-4-1-7 2-11z'));g.fillStyle='#ffc15c';g.fill(new Path2D('M12 14c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 1 2 0-2 0-3 1-5z'));g.restore();
+ g.fillStyle='#fff';g.font='700 230px Sora';g.fillText(String(D.s),W/2,800);
+ g.fillStyle='#ffb35c';g.font='600 56px Sora';g.fillText(ST.streak(D.s),W/2,885);
+ g.fillStyle='#bfae9c';g.font='500 40px Inter';g.fillText(ST.day(D.d,Math.min(12,Math.ceil(D.d/7))),W/2,950);
+ const t=today(),wd=new Date().getDay();for(let i=0;i<7;i++){const k=addDays(t,i-wd),x=W/2+(i-3)*110,y=1060;g.beginPath();g.arc(x,y,34,0,7);g.fillStyle=S.done[k]?'#ff6a3d':'rgba(255,255,255,.08)';g.fill();if(k===t){g.lineWidth=5;g.strokeStyle='#ff6a3d';g.stroke()}g.fillStyle=k>t?'rgba(191,174,156,.45)':'#bfae9c';g.font='500 30px Inter';g.fillText(ST.dn[i],x,y+80)}
+ const rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)};
+ const rows=[];if(D.c1)rows.push([ST.coord,D.c0&&D.c1>D.c0?`${D.c0} → ${D.c1}`:String(D.c1)]);if(D.m1)rows.push([ST.mem,D.m0&&D.m1>D.m0?`${D.m0} → ${D.m1}`:String(D.m1)]);if(D.tot)rows.push([ST.min,D.tot+' min']);
+ let y=1210;rows.slice(0,3).forEach(([l,v])=>{rr(90,y,W-180,140,28);g.fillStyle='rgba(255,255,255,.06)';g.fill();g.textAlign='left';g.fillStyle='#bfae9c';g.font='500 38px Inter';g.fillText(l,140,y+84);g.textAlign='right';g.fillStyle='#fff';g.font='700 60px Sora';g.fillText(v,W-140,y+92);y+=165});
+ if(D.lines.length&&y<1600){g.textAlign='left';g.fillStyle='#ffb35c';g.font='600 36px Sora';g.fillText(ST.today,110,y+40);g.fillStyle='#e9dfd3';g.font='500 34px Inter';D.lines.slice(0,Math.max(1,Math.floor((1700-y-60)/50))).forEach((ln,i)=>g.fillText('• '+String(ln).slice(0,44),110,y+95+i*50))}
+ g.textAlign='center';g.fillStyle='#bfae9c';g.font='500 36px Inter';g.fillText(ST.cta,W/2,1790);g.fillStyle='#ff6a3d';g.font='600 38px Sora';g.fillText(APP.replace(/^https:\/\//,'').replace(/\/$/,''),W/2,1850);
+ return c}
+function shareCopy(){navigator.clipboard.writeText(shareText()).then(()=>toast(ST.copied),()=>toast(ST.nocopy))}
+function shareOpen(){const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m);
+ const close=()=>{m.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc_);m.onclick=e=>{if(e.target===m)close()};
+ const menu=()=>{m.innerHTML=`<div class="mbox"><h3 style="margin:0">${ST.title}</h3><a class="btn wa" id="swa" href="${waLink()}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;justify-content:center">${ST.wa}</a><button class="btn" id="scp">${ST.copy}</button><button class="btn" id="sst">${ST.stories}</button><button class="btn" id="cls">${ST.close}</button></div>`;
+  m.querySelector('#swa').onclick=()=>setTimeout(close,50);m.querySelector('#scp').onclick=()=>{shareCopy();close()};m.querySelector('#sst').onclick=story;m.querySelector('#cls').onclick=close;m.querySelector('#swa').focus()};
+ const story=async()=>{let c;try{c=await storyImg()}catch(e){return toast(ST.fail)}const url=c.toDataURL('image/png');
+  m.innerHTML=`<div class="mbox"><img src="${url}" alt="${ST.alt}"><div class="row"><button class="go" id="shs">${ST.share}</button><a class="btn" download="lance-cego-story.png" href="${url}" style="text-decoration:none;display:flex;align-items:center">${ST.dl}</a><button class="btn" id="bk2">${ST.back}</button></div><p class="note">${ST.note}</p></div>`;
+  m.querySelector('#bk2').onclick=menu;
+  m.querySelector('#shs').onclick=async()=>{try{const blob=await new Promise(r=>c.toBlob(r,'image/png')),f=new File([blob],'lance-cego-story.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else toast(ST.noshare)}catch(e){if(!e||e.name!=='AbortError')toast(ST.fail)}}};
+ menu()}
 let MT=0;const COLS=['#ff6a3d','#0f8f84','#6f5fd6','#c99a06','#c2185b','#2b7bd6'];
 function drawCmp(ppl){const idx=[1,2,4][MT],dates=[...new Set(ppl.flatMap(p=>(p.h||[]).map(r=>r[0])))].sort().slice(-14);const el=$('#ch');
  if(dates.length<1){el.innerHTML='<p class="sub">Ainda não há resultados diários nos códigos. Eles aparecem depois que cada pessoa treinar com esta versão e mandar um código novo.</p>';$('#lg').innerHTML='';return}
@@ -475,14 +525,14 @@ function vProg(){const s=streak(),t=today(),start=Object.keys(S.done).sort()[0]|
  <div class="tiles"><div class="card"><b>${s}</b><span>dias seguidos</span></div><div class="card"><b>${S.best.streak||0}</b><span>maior sequência</span></div><div class="card"><b>${doneDays()}/84</b><span>dias do plano</span></div><div class="card"><b>${S.best.coordW30||0} · ${S.best.coordB30||0}</b><span>coordenadas em 30 s (brancas · pretas)</span></div><div class="card"><b>${S.best.mem||0}</b><span>peças memorizadas com 90%</span></div><div class="card"><b>${S.best.color||0} · ${S.best.diag||0}</b><span>cor · diagonais em 45 s</span></div></div>
  <div class="grid2"><div class="card"><h3>12 semanas</h3><p class="sub">Cada quadrado é um dia desde o primeiro treino.</p><div class="heat">${cells.map(k=>`<i class="${S.done[k]?'d':''} ${k===t?'t':''}" title="${k}"></i>`).join('')}</div>
  <h3 style="margin-top:24px">Resultados por dia</h3>${Object.keys(S.done).length?`<table class="stack" style="margin-top:8px"><thead><tr><th>Data</th><th>Dia</th><th class="n">Coord. 30 s</th><th class="n">Memória</th><th class="n">Tempo</th></tr></thead><tbody>${Object.keys(S.done).sort().reverse().slice(0,14).map(k=>{const d=S.done[k],m=d.m||{};return`<tr><td>${k.slice(8)}/${k.slice(5,7)}</td><td>${+d.day||''}</td><td class="n">${m.c??'–'}</td><td class="n">${m.mn?`${m.mn} peças, ${m.ma}%`:'–'}</td><td class="n">${m.min?m.min+' min':'–'}</td></tr>`}).join('')}</tbody></table>`:'<p class="sub">Seus resultados aparecem aqui depois do primeiro treino do dia.</p>'}</div>
- <div class="card"><h3>Compartilhar e comparar</h3><label>Seu nome<input type="text" id="nm" value="${esc(S.name)}" placeholder="Como os outros vão te ver"></label><p class="note" id="pv" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><div class="row"><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Compartilhar progresso no WhatsApp</a><button class="btn" id="cp">Copiar mensagem</button></div>
+ <div class="card"><h3>Compartilhar e comparar</h3><label>Seu nome<input type="text" id="nm" value="${esc(S.name)}" placeholder="Como os outros vão te ver"></label><p class="note" id="pv" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><div class="row"><button class="btn wa" id="shp">Compartilhar progresso</button></div>
  <label style="display:block;margin-top:16px">Códigos de outras pessoas<textarea id="fc" placeholder="Cole aqui uma ou várias mensagens com código LC1 (pode ser de um grupo)"></textarea></label><button class="btn" id="fb">Adicionar à comparação</button><p class="note">Cada pessoa treina no próprio aparelho, no seu ritmo. A comparação usa o último código que cada uma mandou, com os resultados dos últimos 14 dias.</p>
  <div id="cmp"></div></div></div>
+ <div class="card" style="margin-top:18px"><h3>Recordes</h3><p class="sub">Contam o treino do dia e o treino livre, separados por configuração.</p>${(()=>{const rs=Object.values(S.rec||{}).filter(r=>r&&r.rx&&EXN[r.rx.x]);if(!rs.length)return'<p class="note">Seus recordes aparecem aqui depois do primeiro exercício.</p>';const ord=Object.keys(EXN);rs.sort((a,b)=>ord.indexOf(a.rx.x)-ord.indexOf(b.rx.x)||b.v-a.v);return`<table class="stack"><thead><tr><th>Exercício</th><th>Configuração</th><th class="n">Recorde</th><th class="n">Data</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(EXN[r.rx.x])}</td><td>${esc(recDesc(r.rx))||'–'}</td><td class="n">${esc(recVal(r.rx,r.v))}</td><td class="n">${esc(String(r.d).slice(8)+'/'+String(r.d).slice(5,7))}</td></tr>`).join('')}</tbody></table>`})()}</div>
  <details class="card" style="margin-top:18px"><summary style="cursor:pointer;font:600 16px Sora">Backup e som</summary><p class="sub">O progresso fica só neste navegador. Copie o backup de vez em quando ou para trocar de aparelho.</p><div class="row"><button class="btn" id="bk">Copiar backup</button><button class="btn" id="snd">Som: ${S.sound?'ligado':'desligado'}</button></div><textarea id="rs" placeholder="Cole um backup para restaurar" style="margin-top:10px"></textarea><button class="btn" id="rb">Restaurar backup</button></details>`;
- const upd=()=>{$('#pv').textContent=shareText();$('#wa').href=waLink()};upd();
+ const upd=()=>{$('#pv').textContent=shareText()};upd();$('#shp').onclick=shareOpen;
  $('#nm').oninput=e=>{S.name=e.target.value.slice(0,30);save();upd()};
  const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Não deu para copiar; selecione o texto e copie.'));
- $('#cp').onclick=()=>copy(shareText(),'Mensagem copiada');
  const cmp=()=>{const fs=Object.values(S.friends);if(!fs.length){$('#cmp').innerHTML='';return}const ppl=[me,...fs];const rows=[['Dias seguidos','s'],['Maior sequência','b'],['Dias do plano','d'],['Coordenadas 30 s','c'],['Memória (peças)','m']];
   $('#cmp').innerHTML=`<div class="scroll"><table style="margin-top:12px"><tr><th></th>${ppl.map((p,k)=>`<th class="n">${esc(p.n)}${k?`<button class="x" data-k="${esc(p.n.toLowerCase())}" aria-label="Remover ${esc(p.n)}">×</button>`:''}</th>`).join('')}</tr>${rows.map(([l,k])=>`<tr><td>${l}</td>${ppl.map(p=>`<td class="n">${+p[k]||0}</td>`).join('')}</tr>`).join('')}<tr><td class="note">Atualizado</td><td></td>${fs.map(f=>`<td class="n note">${esc(String(f.t).split('-').reverse().slice(0,2).join('/'))}</td>`).join('')}</tr></table></div>`;
   $('#cmp').insertAdjacentHTML('beforeend',`<h3 style="margin-top:20px">Dia a dia</h3><div class="row" id="mt" style="margin:8px 0">${[['c','Coordenadas'],['mn','Memória (peças)'],['min','Minutos']].map(([k,l],i)=>`<button class="btn${i===MT?' on':''}" data-i="${i}">${l}</button>`).join('')}</div><div id="ch"></div><div class="row note" id="lg"></div>`);
@@ -577,6 +627,7 @@ function drag(e,p,onDrop,onTap){const size=B.el.clientWidth/8,g=new Image();g.sr
 const setup=(flip,labels)=>{B.el.classList.remove('placing');B.flip=flip;B.labels=labels;B.build();blind(false);prompt('');cap('')};
 function prompt(t){const p=$('#prompt');p.textContent=t;p.classList.remove('bump');void p.offsetWidth;if(t)p.classList.add('bump')}
 const cap=t=>$('#cap').textContent=t;
+function prompt2(l,big){const p=$('#prompt');p.innerHTML=`<div><small>${esc(l)}</small>${esc(big)}</div>`;p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}
 function blind(on,q='',s=''){const b=$('#blind');b.classList.toggle('on',on);b.classList.remove('ok','bad');$('#bq').textContent=q;$('#bs').textContent=s}
 function blindFlash(ok){const b=$('#blind');b.classList.remove('ok','bad');void b.offsetWidth;b.classList.add(ok?'ok':'bad');setTimeout(()=>b.classList.remove('ok','bad'),280)}
 const panel=h=>{$('#panel').innerHTML=h};
@@ -584,9 +635,18 @@ const TB='<div><div class="tb"><i id="tbar"></i></div><div class="tl" id="tl"></
 function timer(sec,end){const t0=performance.now();let raf,dead=false;const loop=()=>{if(dead)return;const left=Math.max(0,sec-(performance.now()-t0)/1000);const b=$('#tbar'),l=$('#tl');if(b)b.style.width=left/sec*100+'%';if(l)l.textContent=Math.ceil(left)+' s';if(left<=0){dead=true;end()}else raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);return()=>{dead=true;cancelAnimationFrame(raf)}}
 const best=(k,v)=>{if(v>(S.best[k]||0)){S.best[k]=v;save();return true}return false};
 // ---------- exercises
-const EXN={coord:'Coordinates',color:'Square colors',diag:'Diagonals',tour:'Knight routes',reach:'Piece reach',open:'Blindfold openings',mem:'Visual memory',list:'Notation memory',ext:'Blindfold game'};
-const EXD={coord:'A square appears. Click it as fast as you can.',color:'No board: is the square light or dark?',diag:'No board: are the two squares on the same diagonal?',reach:'Picture the piece on its square and mark every square it attacks on the empty board.',tour:'Take the knight from one square to another by the shortest route, without seeing it.',open:'The moves of a real opening appear one by one, as text only. Then answer where the pieces are.',mem:'Memorize a position taken from real openings and games. The pieces vanish and you put each one back.',list:'Read the list of pieces, which then disappears. Build the position from the notation alone.',ext:'A real game without looking at the board.'};
+const EXN={lines:'Files and ranks',coord:'Coordinates',color:'Square colors',diag:'Diagonals',tour:'Knight routes',reach:'Piece reach',open:'Blindfold openings',mem:'Visual memory',list:'Notation memory',ext:'Blindfold game'};
+const EXD={lines:'A file (letter) or a rank (number) appears. Click any square on it.',coord:'A square appears. Click it as fast as you can.',color:'No board: is the square light or dark?',diag:'No board: are the two squares on the same diagonal?',reach:'Picture the piece on its square and mark every square it attacks on the empty board.',tour:'Take the knight from one square to another by the shortest route, without seeing it.',open:'The moves of a real opening appear one by one, as text only. Then answer where the pieces are.',mem:'Memorize a position taken from real openings and games. The pieces vanish and you put each one back.',list:'Read the list of pieces, which then disappears. Build the position from the notation alone.',ext:'A real game without looking at the board.'};
 const X={};
+X.lines=(p,done)=>{const flip=p.side==='b'||(p.side==='r'&&Math.random()<.5);setup(flip,p.labels);
+ let sc=0,ms=0,t=null,on=false,stop;const isR=x=>/\d/.test(x);
+ panel(`<h3>Files and ranks</h3><p class="sub">${EXD.lines} You are playing ${flip?'Black':'White'}${p.labels?'':', no labels'}.</p>${TB}<div class="stats"><b id="sc">0</b>correct <span id="ms">0 errors</span></div><button class="go" id="st">Start (${p.secs} s)</button>`);
+ cap(flip?'Black at the bottom':'White at the bottom');
+ const next=()=>{let n;do n=Math.random()<.5?F[rnd(8)]:String(1+rnd(8));while(n===t);t=n;prompt2(isR(n)?'rank':'file',n)};
+ B.onClick=s=>{if(!on)return;const ok=isR(t)?s[1]===t:s[0]===t;if(ok){sc++;[...Array(8)].forEach((_,i)=>B.flash(isR(t)?F[i]+t:t+(i+1),'ok'));beep(1);next()}else{ms++;B.flash(s,'bad');beep(0)}$('#sc').textContent=sc;$('#ms').textContent=pl(ms,'error','errors')};
+ $('#st').onclick=()=>{$('#st').remove();on=true;next();stop=timer(p.secs,end)};
+ function end(){on=false;B.onClick=null;prompt('');done({t:'lines',score:sc,acc:sc/Math.max(1,sc+ms),line:`${sc} correct, ${pl(ms,'error','errors')} in ${p.secs} s`,rx:{x:'lines',side:flip?'b':'w',secs:p.secs,labels:!!p.labels},rv:sc})}
+ return()=>{on=false;stop&&stop();B.onClick=null}};
 X.coord=(p,done)=>{const flip=p.side==='b'||(p.side==='r'&&Math.random()<.5);setup(flip,p.labels);
  let sc=0,ms=0,t=null,on=false,stop;
  panel(`<h3>Coordinates</h3><p class="sub">${EXD.coord} You are playing ${flip?'Black':'White'}${p.labels?'':', no labels'}.</p>${TB}<div class="stats"><b id="sc">0</b>correct <span id="ms">0 errors</span></div><button class="go" id="st">Start (${p.secs} s)</button>`);
@@ -594,7 +654,7 @@ X.coord=(p,done)=>{const flip=p.side==='b'||(p.side==='r'&&Math.random()<.5);set
  const next=()=>{let n;do n=rsq();while(n===t);t=n;prompt(n)};
  B.onClick=s=>{if(!on)return;if(s===t){sc++;B.flash(s,'ok');beep(1);next()}else{ms++;B.flash(s,'bad');beep(0)}$('#sc').textContent=sc;$('#ms').textContent=pl(ms,'error','errors')};
  $('#st').onclick=()=>{$('#st').remove();on=true;next();stop=timer(p.secs,end)};
- function end(){on=false;B.onClick=null;prompt('');const k='coord'+(flip?'B':'W')+p.secs;const rec=best(k,sc);done({t:'coord',score:sc,acc:sc/Math.max(1,sc+ms),line:`${sc} correct, ${pl(ms,'error','errors')} in ${p.secs} s`,rec})}
+ function end(){on=false;B.onClick=null;prompt('');const k='coord'+(flip?'B':'W')+p.secs;const rec=best(k,sc);done({t:'coord',score:sc,acc:sc/Math.max(1,sc+ms),line:`${sc} correct, ${pl(ms,'error','errors')} in ${p.secs} s`,rec,rx:{x:'coord',side:flip?'b':'w',secs:p.secs,labels:!!p.labels},rv:sc})}
  return()=>{on=false;stop&&stop();B.onClick=null}};
 function quiz(o,done){setup(false,true);blind(true,'Ready?','Use the buttons or the keyboard');
  let cur,sc=0,ms=0,on=false,stop;
@@ -605,7 +665,7 @@ function quiz(o,done){setup(false,true);blind(true,'Ready?','Use the buttons or 
  const kd=e=>{const i=o.opts.findIndex(x=>x.k.includes(e.key));if(i>=0&&on){e.preventDefault();ans(i)}};
  addEventListener('keydown',kd);
  $('#st').onclick=()=>{$('#st').remove();$$('.opt').forEach(b=>b.disabled=false);on=true;ask();stop=timer(o.secs,end)};
- function end(){on=false;removeEventListener('keydown',kd);blind(true,'Time!');const rec=best(o.bk,sc);done({t:o.t,score:sc,acc:sc/Math.max(1,sc+ms),line:`${sc} correct, ${pl(ms,'error','errors')} in ${o.secs} s`,rec})}
+ function end(){on=false;removeEventListener('keydown',kd);blind(true,'Time!');const rec=best(o.bk,sc);done({t:o.t,score:sc,acc:sc/Math.max(1,sc+ms),line:`${sc} correct, ${pl(ms,'error','errors')} in ${o.secs} s`,rec,rx:{x:o.t,secs:o.secs},rv:sc})}
  return()=>{on=false;stop&&stop();removeEventListener('keydown',kd)}}
 const light=s=>{const[f,r]=fr(s);return(f+r)%2===1};
 X.color=(p,done)=>quiz({t:'color',bk:'color',title:'Square colors',sub:EXD.color+' Tip: a1 is dark; add file and rank.',secs:p.secs,opts:[{l:'Light',v:true,k:['ArrowLeft','l','L'],kl:'← or L'},{l:'Dark',v:false,k:['ArrowRight','d','D'],kl:'→ or D'}],gen:()=>{const s=rsq(),a=light(s);return{q:s,a,why:s+' is '+(a?'light':'dark')}}},done);
@@ -623,7 +683,7 @@ X.reach=(p,done)=>{let i=0,hit=0,tot=0,mk;const res=[];
   $('#ck').onclick=()=>{B.onClick=null;B.unmark();B.put(s,'w'+t);let h=0,w=0;tg.forEach(x=>{if(sel.has(x)){h++;B.q(x).classList.add('ok')}else B.q(x).classList.add('miss')});sel.forEach(x=>{if(!tg.includes(x)){w++;B.q(x).classList.add('bad')}});
    hit+=h;tot+=tg.length+w;beep(h===tg.length&&!w);i++;
    panel(`<h3>${h===tg.length&&!w?'Perfect!':'Almost'}</h3><div class="res"><b>${h}/${tg.length}</b> squares right${w?`, ${w} extra`:''}</div><p class="sub">Green: correct. Red outline: missed. Red: not attacked.</p><button class="go" id="nx">${i<p.rounds?'Next':'Finish'}</button>`);
-   $('#nx').onclick=()=>i<p.rounds?round():done({t:'reach',score:hit,acc:hit/Math.max(1,tot),line:`${Math.round(hit/Math.max(1,tot)*100)}% accuracy over ${p.rounds} pieces`})}};
+   $('#nx').onclick=()=>i<p.rounds?round():done({t:'reach',score:hit,acc:hit/Math.max(1,tot),rx:{x:'reach',labels:!!p.labels},rv:Math.round(hit/Math.max(1,tot)*100),line:`${Math.round(hit/Math.max(1,tot)*100)}% accuracy over ${p.rounds} pieces`})}};
  round();return()=>{B.onClick=null}};
 function genPos(n){const pos={},used=new Set();const place=(p)=>{let s;do s=rsq();while(used.has(s)||(p[1]==='P'&&(s[1]==='1'||s[1]==='8')));used.add(s);pos[s]=p};
  if(n>=2){place('wK');place('bK')}else place(pick(['wK','bK']));
@@ -652,7 +712,7 @@ X.mem=(p,done,list)=>{let i=0,cor=0,tot=0,stop;const res=[];
   const check=()=>{B.onClick=null;B.el.classList.remove('placing');B.clear();let c=0,w=0;items.forEach(([s,pc])=>{if(placed[s]===pc){c++;B.put(s,pc);B.q(s).classList.add('ok')}else{B.put(s,pc,'ghost pop');B.q(s).classList.add('miss')}});Object.keys(placed).forEach(s=>{if(placed[s]!==pos[s]){w++;B.q(s).classList.add('bad');if(!pos[s])B.put(s,placed[s],'ghost')}});
    cor+=c;tot+=n+Object.keys(placed).filter(s=>!pos[s]).length;i++;beep(c===n&&!w);
    panel(`<h3>${c===n&&!w?'Perfect position!':c>=n*.7?'Well done':'Keep going'}</h3><div class="res"><b>${c}/${n}</b> pieces right${w?`, ${w} wrong squares`:''}</div><p class="sub">Real position: ${esc(RP.src)}. Faded pieces with a red outline show where the missed ones were.</p><button class="go" id="nx">${i<p.rounds?'Next position':'Finish'}</button>`);
-   $('#nx').onclick=()=>{if(i<p.rounds)return round();const acc=cor/Math.max(1,tot);if(acc>=.9)best(list?'list':'mem',p.n);done({t:list?'list':'mem',score:cor,acc,n:p.n,line:`${Math.round(acc*100)}% accuracy with ${p.n} pieces`})}};
+   $('#nx').onclick=()=>{if(i<p.rounds)return round();const acc=cor/Math.max(1,tot);if(acc>=.9)best(list?'list':'mem',p.n);done({t:list?'list':'mem',score:cor,acc,n:p.n,rx:{x:list?'list':'mem',show:p.show},rv:acc>=.9?p.n:0,line:`${Math.round(acc*100)}% accuracy with ${p.n} pieces`})}};
  };round();return()=>{stop&&stop();B.onClick=null}};
 X.list=(p,done)=>X.mem(p,done,true);
 X.ext=(p,done)=>{setup(false,false);blind(true,'Board in your head','Blindfold game');
@@ -719,7 +779,7 @@ X.tour=(p,done)=>{let i=0,sU=0,sM=0,errs=0;
   const fin=ok=>{B.onClick=null;B.unmark();(ok?[]:path).forEach(s=>B.q(s).classList.add('sel'));B.put(a,'wN','ghost pop');B.put(b,'wN');B.q(b).classList.add('ok');if(q)B.put(q,'bQ');
    sU+=ok?used:d*2;sM+=d;errs+=er;i++;beep(ok&&used===d);
    panel(`<h3>${ok?used===d?'Shortest route!':'You made it!':'Shortest route'}</h3><div class="res"><b>${ok?used:'–'}</b> moves (minimum ${d})${er?`, ${pl(er,'invalid click','invalid clicks')}`:''}</div><p class="sub">${ok?'':'In orange: '+path.join(' → ')}</p><button class="go" id="nx">${i<p.rounds?'Next':'Finish'}</button>`);
-   $('#nx').onclick=()=>i<p.rounds?round():done({t:'tour',score:sM,acc:sM/Math.max(1,sU),line:`${Math.round(sM/Math.max(1,sU)*100)}% efficiency over ${p.rounds} routes, ${pl(errs,'error','errors')}`})};
+   $('#nx').onclick=()=>i<p.rounds?round():done({t:'tour',score:sM,acc:sM/Math.max(1,sU),rx:{x:'tour',labels:!!p.labels,queen:!!p.queen},rv:Math.round(sM/Math.max(1,sU)*100),line:`${Math.round(sM/Math.max(1,sU)*100)}% efficiency over ${p.rounds} routes, ${pl(errs,'error','errors')}`})};
   B.onClick=s=>{const[f1,r1]=fr(cur),[f2,r2]=fr(s);if(Math.abs(f1-f2)*Math.abs(r1-r2)!==2||forb.has(s)){er++;B.flash(s,'bad');beep(0);$('#er').textContent=pl(er,'invalid click','invalid clicks')+(forb.has(s)?' (that square is attacked by the queen)':'');return}
    used++;cur=s;B.flash(s,'ok');beep(1);$('#sc').textContent=used;if(s===b)fin(true)};
   $('#gv').onclick=()=>fin(false)};
@@ -737,17 +797,18 @@ X.open=(p,done)=>{let i=0,hit=0,tot=0,tmo;
    nextQ()};
   const reveal=()=>{B.labels=true;B.el.classList.remove('nolab');Object.entries(st.pos).forEach(([s,pc],k)=>setTimeout(()=>B.put(s,pc),k*25));asked.forEach(([s,ok])=>B.q(s).classList.add(ok?'ok':'bad'));cap(`${L.n} after ${Math.ceil(mv.length/2)} moves`);i++;
    panel(`<h3>Final position</h3><div class="res"><b>${asked.filter(x=>x[1]).length}/${asked.length}</b> correct answers</div><p class="sub">${mv.map((x,j)=>j%2?ptSan(x):`${j/2+1}. ${ptSan(x)}`).join(' ')}</p><button class="go" id="nx">${i<p.rounds?'Next opening':'Finish'}</button>`);
-   $('#nx').onclick=()=>i<p.rounds?round():done({t:'open',score:hit,acc:hit/Math.max(1,tot),line:`${hit} of ${tot} correct answers with ${mv.length} moves`})};
+   $('#nx').onclick=()=>i<p.rounds?round():done({t:'open',score:hit,acc:hit/Math.max(1,tot),rx:{x:'open',plies:p.plies},rv:Math.round(hit/Math.max(1,tot)*100),line:`${hit} of ${tot} correct answers with ${mv.length} moves`})};
   };
  round();return()=>{clearTimeout(tmo);B.onClick=null}};
 // ---------- plan
 const MEM=[[3,8],[4,8],[4,7],[5,7],[5,6],[6,6],[7,6],[7,5],[8,5],[9,5],[10,5],[11,5]];
-const PHASES=[{w:[1,2],t:'Map of the board',g:'Know where every square is without thinking.',x:['Coordinates as White (week 1 with labels, then without)','Square colors with no board','Memory of real positions with 3 to 4 pieces','Short knight routes (week 2)'],m:'Goal: 20 coordinates in 30 s and 90% on square colors.'},
+const PHASES=[{w:[1,2],t:'Map of the board',g:'Know where every square is without thinking.',x:['Files and ranks in the first 5 days, before coordinates','Coordinates as White (week 1 with labels, then without)','Square colors with no board','Memory of real positions with 3 to 4 pieces','Short knight routes (week 2)'],m:'Goal: 20 coordinates in 30 s and 90% on square colors.'},
  {w:[3,4],t:'Geometry',g:'See the lines of the board: diagonals, knight jumps and the Black side.',x:['Coordinates as Black','Diagonals with no board','Knight routes of up to 4 moves','Memory of real positions with 4 to 5 pieces'],m:'Goal: 20 coordinates as Black and routes in the minimum number of moves.'},
  {w:[5,8],t:'Pieces in your head',g:'Follow a game by notation alone and hold positions in memory.',x:['Blindfold openings: read the moves and say where the pieces are','Piece reach','Memory with 5 to 7 pieces, and by notation from week 6','Routes without labels; coordinates with a random side'],m:'Goal: answer 3 of 3 questions in a 10-move opening.'},
  {w:[9,12],t:'Blindfold play',g:'Play whole games in your head.',x:['A daily blindfold game against a weak bot or another person','Knight avoiding squares attacked by the queen','Longer openings and memory with 8 to 11 pieces'],m:'Final goal: a full blindfold game against another person.'}];
 function plan(day){const w=Math.min(12,Math.ceil(day/7)),b=[],late=w>=9,mid=w>=6&&w<=8;
- b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:late||mid?2:3,min:late||mid?2:3});
+ if(day<=5)b.push({t:'lines',p:{secs:30,labels:day<=2,side:'w'},reps:3,min:3});
+ b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:day<=5?1:late||mid?2:3,min:day<=5?1:late||mid?2:3});
  if(w<=5)b.push({t:'color',p:{secs:45},min:2});
  if(w>=3&&!late)b.push({t:'diag',p:{secs:45},min:2});
  if(w>=2)b.push({t:'tour',p:{rounds:3,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late},min:3});
@@ -764,7 +825,12 @@ function streak(){let k=today();if(!S.done[k])k=addDays(k,-1);let n=0;while(S.do
 const phaseOf=w=>PHASES.find(p=>w>=p.w[0]&&w<=p.w[1]);
 // ---------- runner
 let R=null,STOP=null;
-function run(t,p,cb){STOP&&STOP();STOP=X[t](p,r=>{STOP=null;cb(r)})}
+function recKey(rx){return Object.keys(rx).sort().map(k=>k+':'+rx[k]).join('|')}
+function rec(rx,v){S.rec=S.rec||{};const k=recKey(rx),o=S.rec[k];if(v>0&&(!o||v>o.v)){S.rec[k]={rx,v,d:today()};save();return true}return false}
+const recOf=rx=>((S.rec||{})[recKey(rx)]||{}).v||0;
+function recDesc(rx){const a=[];if(rx.side)a.push(rx.side==='b'?'Black':'White');if(rx.secs)a.push(rx.secs+' s');if(rx.labels===true)a.push('labels on');if(rx.labels===false)a.push('labels off');if(rx.show)a.push(rx.show+' s to memorize');if(rx.plies)a.push(rx.plies+' plies');if(rx.queen)a.push('with queen');return a.join(' · ')}
+function recVal(rx,v){return['mem','list'].includes(rx.x)?pl(v,'piece','pieces'):['reach','tour','open'].includes(rx.x)?v+'%':v+' correct'}
+function run(t,p,cb){STOP&&STOP();STOP=X[t](p,r=>{STOP=null;if(r.rx){r.rec=rec(r.rx,r.rv)||false;r.best=recOf(r.rx)}cb(r)})}
 function startRoutine(){const d=planDay();R={d,...plan(d),i:0,rep:0,out:[],t0:Date.now()};location.hash='treino';step()}
 function step(){const bl=R.b[R.i];run(bl.t,bl.p,r=>{R.rep++;R.out.push(r);
  const more=bl.reps&&R.rep<bl.reps,last=!more&&R.i===R.b.length-1;
@@ -776,20 +842,21 @@ function finish(){const k=today(),first=!S.done[k],old=S.done[k]||{},nm2=dayMetr
  const m={...om};Object.keys(nm2).forEach(x=>{m[x]=x==='ma'&&(nm2.mn||0)<(om.mn||0)?om.ma:Math.max(om[x]||0,nm2[x])});if((nm2.mn||0)>(om.mn||0))m.ma=nm2.ma;m.min=(om.min||0)+mins;
  S.done[k]={day:old.day||R.d,r:old.r||R.out.map(x=>x.line),m};const st=streak();best('streak',st);save();chip();
  setup(false,true);blind(true,st+(st===1?' day':' days'),first?'streak. See you tomorrow!':'You had already trained today. Bonus counted!');confetti();
- panel(`<h3>Day ${R.d} complete!</h3><p class="sub">${R.out.map(x=>esc(x.line)).join('<br>')}</p><a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">Share progress on WhatsApp</a><button class="btn" id="hm">Back to Today</button>`);
+ panel(`<h3>Day ${R.d} complete!</h3><p class="sub">${R.out.map(x=>esc(x.line)).join('<br>')}</p><button class="btn wa" id="shf">Share progress</button><button class="btn" id="hm">Voltar para Hoje</button>`);$('#shf').onclick=shareOpen;
  $('#hm').onclick=()=>location.hash='hoje';R=null}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const bw=$('#bw');for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=rnd(100)+'%';c.style.background=pick(['#ff6a3d','#ffc15c','#3cc2b4',S.theme.l,S.theme.d]);c.style.animationDelay=rnd(500)+'ms';bw.appendChild(c);setTimeout(()=>c.remove(),2300)}}
 // ---------- free training
-function free(){STOP&&STOP();R=null;setup(false,S.theme.coords);blind(false);cap('Free training');
+function free(){STOP&&STOP();R=null;setup(false,S.theme.coords);blind(false);cap('Free training');const FS=S.free||{};
  panel(`<h3>Free training</h3><p class="sub">Pick an exercise. The daily routine is on the Today tab.</p>
  <label>Exercise<select id="fx">${Object.keys(EXN).filter(k=>k!=='ext').map(k=>`<option value="${k}">${EXN[k]}</option>`).join('')}</select></label>
  <div class="row"><label style="flex:1">Side<select id="fs"><option value="w">White</option><option value="b">Black</option><option value="r">Random</option></select></label><label style="flex:1">Labels<select id="fl"><option value="1">On</option><option value="0">Off</option></select></label></div>
  <div class="row"><label style="flex:1">Pieces (memory) or moves<select id="fn">${[2,3,4,5,6,7,8,9,10,12,14,16].map(n=>`<option${n===5?' selected':''}>${n}</option>`).join('')}</select></label><label style="flex:1">Seconds<select id="ft">${[3,4,5,6,8,10,15,20,30,45,60].map(n=>`<option${n===30?' selected':''}>${n}</option>`).join('')}</select></label></div>
  <p class="note" id="fd"></p><button class="go" id="fg">Start</button>`);
- const desc=()=>$('#fd').textContent=EXD[$('#fx').value];$('#fx').onchange=desc;desc();
+ ['fx','fs','fl','fn','ft'].forEach(id=>{const el=$('#'+id);if(FS[id]!=null&&[...el.options].some(o=>o.value==FS[id]))el.value=FS[id];el.addEventListener('change',()=>{S.free={...(S.free||{}),[id]:el.value};save()})});
+ const desc=()=>$('#fd').textContent=EXD[$('#fx').value];$('#fx').addEventListener('change',desc);desc();
  $('#fg').onclick=()=>{const t=$('#fx').value,s=+$('#ft').value,n=+$('#fn').value,lab=$('#fl').value==='1';
-  const p={coord:{secs:s,labels:lab,side:$('#fs').value},color:{secs:s},diag:{secs:s},reach:{rounds:5,pieces:['N','B','R','Q','K'],labels:lab},tour:{rounds:3,labels:lab,min:2,max:5,queen:n>=8},open:{plies:Math.max(6,Math.min(24,n*2)),ms:2800,q:3,rounds:2},mem:{n,show:Math.min(s,20),rounds:3,labels:lab},list:{n,show:Math.min(s,30),rounds:3,labels:lab}}[t];
-  const again=()=>run(t,p,r=>{panel(`<h3>${EXN[t]}</h3><div class="res"><b>${esc(r.line.split(' ')[0])}</b> ${esc(r.line.split(' ').slice(1).join(' '))}${r.rec?'<br>New record!':''}</div><div class="row"><button class="go" id="ag">Again</button><button class="btn" id="ch">Another exercise</button></div>`);$('#ag').onclick=again;$('#ch').onclick=free});again()}}
+  const p={lines:{secs:s,labels:lab,side:$('#fs').value},coord:{secs:s,labels:lab,side:$('#fs').value},color:{secs:s},diag:{secs:s},reach:{rounds:5,pieces:['N','B','R','Q','K'],labels:lab},tour:{rounds:3,labels:lab,min:2,max:5,queen:n>=8},open:{plies:Math.max(6,Math.min(24,n*2)),ms:2800,q:3,rounds:2},mem:{n,show:Math.min(s,20),rounds:3,labels:lab},list:{n,show:Math.min(s,30),rounds:3,labels:lab}}[t];
+  const again=()=>run(t,p,r=>{panel(`<h3>${EXN[t]}</h3><div class="res"><b>${esc(r.line.split(' ')[0])}</b> ${esc(r.line.split(' ').slice(1).join(' '))}${r.rec?'<br>New record!':''}</div>${r.rx&&r.best?`<p class="sub">Your record with these settings: <b>${esc(recVal(r.rx,r.best))}</b> (${esc(recDesc(r.rx))})</p>`:''}<div class="row"><button class="go" id="ag">Again</button><button class="btn" id="ch">Another exercise</button></div>`);$('#ag').onclick=again;$('#ch').onclick=free});again()}}
 // ---------- views
 function chip(){const s=streak();$('#chipn').textContent=s;$('#chip').classList.toggle('off',!S.done[today()]);$('#chip').title=s+'-day streak'}
 function vHoje(){const d=planDay(),{w,b}=plan(d),ph=phaseOf(w),ok=!!S.done[today()],s=streak();
@@ -800,8 +867,8 @@ function vHoje(){const d=planDay(),{w,b}=plan(d),ph=phaseOf(w),ok=!!S.done[today
  <div class="card" style="text-align:center"><svg class="flame" viewBox="0 0 24 28" style="${ok?'':'filter:grayscale(1);opacity:.45'}"><path d="M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 4 0-4-1-7 2-11z" fill="#ff6a3d"/><path d="M12 14c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 1 2 0-2 0-3 1-5z" fill="#ffc15c"/></svg>
  <div class="num" style="font-size:52px">${s}</div><p class="sub" style="margin:0">${s===1?'day streak':'day streak'}${ok?'':s?' · train today to keep it':''}</p>
  <div class="week">${wk.map(k=>{const[y,m,dd]=k.split('-').map(Number);return`<div><i class="${S.done[k]?'d':''} ${k===t?'t':''}"${k>t?' style="opacity:.45"':''}></i>${DN[new Date(y,m-1,dd).getDay()]}</div>`}).join('')}</div>
- <a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">Share progress on WhatsApp</a></div></div>`;
- $('#gs').onclick=startRoutine;const hn=$('#hn');if(hn)hn.onchange=e=>{S.name=e.target.value.trim().slice(0,30);save()}}
+ <button class="btn wa" id="shr">Share progress</button></div></div>`;
+ $('#gs').onclick=startRoutine;$('#shr').onclick=shareOpen;const hn=$('#hn');if(hn)hn.onchange=e=>{S.name=e.target.value.trim().slice(0,30);save()}}
 function vPlano(){$('#v-plano').innerHTML=`<h2>A 12-week plan to play blindfold</h2><p class="sub" style="max-width:70ch">Twenty minutes a day, always in the same order: warm up the map of the board, train geometry, memorize positions and, at the end, play. The app moves one plan day forward for each completed session, so a missed day never skips content. Memory adapts on its own: 90% or better adds a piece; below 60% removes one.</p>
  <div class="tl2"></div><div class="row note" style="justify-content:space-between"><span>Week 1</span><span>Week 12</span></div>
  <div class="phases">${PHASES.map(p=>`<div class="card"><p class="phase">Weeks ${p.w[0]} to ${p.w[1]}</p><h3>${p.t}</h3><p class="sub" style="margin:0">${p.g}</p><ul>${p.x.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">${p.m}</p></div>`).join('')}</div>
@@ -812,6 +879,37 @@ function hist(n){return Object.keys(S.done).sort().slice(-n).map(k=>{const m=S.d
 function shareCode(){const c={h:hist(14),n:S.name||'Me',s:streak(),b:S.best.streak||0,d:doneDays(),c:Math.max(S.best.coordW30||0,S.best.coordB30||0),m:S.best.mem||0,t:today()};return'LC1.'+btoa(unescape(encodeURIComponent(JSON.stringify(c))))}
 function shareText(){const s=streak();return`♟ ${S.name||'Me'} on Lance Cego: ${s}-day streak, day ${doneDays()} of 84 in the plan. Coordinates record: ${Math.max(S.best.coordW30||0,S.best.coordB30||0)} in 30 s. Memory: ${S.best.mem||0} pieces. Want to train too? 🔥\nTrain at: ${APP}\nMy code to compare (paste it in the app, Progress tab): ${shareCode()}`}
 const waLink=()=>'https://wa.me/?text='+encodeURIComponent(shareText());
+
+const ST={streak:n=>'day streak',day:(d,w)=>`day ${d} of 84 · week ${w}`,coord:'Coordinates (best round)',mem:'Memory (pieces at 90%)',min:'Time trained',today:'Today’s training',cta:'training blindfold chess',dn:['S','M','T','W','T','F','S'],alt:'Stories image',share:'Share',dl:'Download image',close:'Close',note:'On your phone, tap Share and pick Instagram → Stories. If it doesn’t show up, download the image and post it from Instagram.',noshare:'This browser can’t share images directly. Use “Download image”.',fail:'Couldn’t share. Use “Download image”.',title:'Share progress',wa:'Send on WhatsApp',copy:'Copy message',stories:'Image for Stories',back:'Back',copied:'Message copied',nocopy:'Couldn’t copy; select the text and copy it.'};
+function storyData(){const ks=Object.keys(S.done).sort(),ms=ks.map(k=>S.done[k].m||{}),first=f=>{const m=ms.find(m=>m[f]);return m?m[f]:0},mx=f=>Math.max(0,...ms.map(m=>m[f]||0)),td=S.done[today()];
+ return{s:streak(),d:doneDays()||1,c0:first('c'),c1:mx('c'),m0:first('mn'),m1:mx('mn'),tot:ms.reduce((a,m)=>a+(m.min||0),0),lines:td&&Array.isArray(td.r)?td.r.slice(0,4):[]}}
+async function storyImg(){const D=storyData(),W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ try{await Promise.all([document.fonts.load('700 80px Sora'),document.fonts.load('600 40px Sora'),document.fonts.load('500 40px Inter')])}catch(e){}
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b2019');bg.addColorStop(1,'#120d0a');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const q=W/8;for(let r=0;r<8;r++)for(let f=0;f<8;f++){g.fillStyle=(r+f)%2?'rgba(176,131,90,.16)':'rgba(238,217,182,.08)';g.fillRect(f*q,r*q,q,q)}
+ const fd=g.createLinearGradient(0,0,0,W+40);fd.addColorStop(0,'rgba(18,13,10,.15)');fd.addColorStop(1,'#16100c');g.fillStyle=fd;g.fillRect(0,0,W,W+40);
+ g.textAlign='center';g.fillStyle='#f1e9df';g.font='700 58px Sora';g.fillText('Lance Cego',W/2,140);
+ const lit=!!S.done[today()];g.save();g.translate(W/2-140,215);g.scale(11.7,11.7);g.globalAlpha=lit?1:.4;g.fillStyle='#ff6a3d';g.fill(new Path2D('M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 4 0-4-1-7 2-11z'));g.fillStyle='#ffc15c';g.fill(new Path2D('M12 14c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 1 2 0-2 0-3 1-5z'));g.restore();
+ g.fillStyle='#fff';g.font='700 230px Sora';g.fillText(String(D.s),W/2,800);
+ g.fillStyle='#ffb35c';g.font='600 56px Sora';g.fillText(ST.streak(D.s),W/2,885);
+ g.fillStyle='#bfae9c';g.font='500 40px Inter';g.fillText(ST.day(D.d,Math.min(12,Math.ceil(D.d/7))),W/2,950);
+ const t=today(),wd=new Date().getDay();for(let i=0;i<7;i++){const k=addDays(t,i-wd),x=W/2+(i-3)*110,y=1060;g.beginPath();g.arc(x,y,34,0,7);g.fillStyle=S.done[k]?'#ff6a3d':'rgba(255,255,255,.08)';g.fill();if(k===t){g.lineWidth=5;g.strokeStyle='#ff6a3d';g.stroke()}g.fillStyle=k>t?'rgba(191,174,156,.45)':'#bfae9c';g.font='500 30px Inter';g.fillText(ST.dn[i],x,y+80)}
+ const rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)};
+ const rows=[];if(D.c1)rows.push([ST.coord,D.c0&&D.c1>D.c0?`${D.c0} → ${D.c1}`:String(D.c1)]);if(D.m1)rows.push([ST.mem,D.m0&&D.m1>D.m0?`${D.m0} → ${D.m1}`:String(D.m1)]);if(D.tot)rows.push([ST.min,D.tot+' min']);
+ let y=1210;rows.slice(0,3).forEach(([l,v])=>{rr(90,y,W-180,140,28);g.fillStyle='rgba(255,255,255,.06)';g.fill();g.textAlign='left';g.fillStyle='#bfae9c';g.font='500 38px Inter';g.fillText(l,140,y+84);g.textAlign='right';g.fillStyle='#fff';g.font='700 60px Sora';g.fillText(v,W-140,y+92);y+=165});
+ if(D.lines.length&&y<1600){g.textAlign='left';g.fillStyle='#ffb35c';g.font='600 36px Sora';g.fillText(ST.today,110,y+40);g.fillStyle='#e9dfd3';g.font='500 34px Inter';D.lines.slice(0,Math.max(1,Math.floor((1700-y-60)/50))).forEach((ln,i)=>g.fillText('• '+String(ln).slice(0,44),110,y+95+i*50))}
+ g.textAlign='center';g.fillStyle='#bfae9c';g.font='500 36px Inter';g.fillText(ST.cta,W/2,1790);g.fillStyle='#ff6a3d';g.font='600 38px Sora';g.fillText(APP.replace(/^https:\/\//,'').replace(/\/$/,''),W/2,1850);
+ return c}
+function shareCopy(){navigator.clipboard.writeText(shareText()).then(()=>toast(ST.copied),()=>toast(ST.nocopy))}
+function shareOpen(){const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m);
+ const close=()=>{m.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc_);m.onclick=e=>{if(e.target===m)close()};
+ const menu=()=>{m.innerHTML=`<div class="mbox"><h3 style="margin:0">${ST.title}</h3><a class="btn wa" id="swa" href="${waLink()}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;justify-content:center">${ST.wa}</a><button class="btn" id="scp">${ST.copy}</button><button class="btn" id="sst">${ST.stories}</button><button class="btn" id="cls">${ST.close}</button></div>`;
+  m.querySelector('#swa').onclick=()=>setTimeout(close,50);m.querySelector('#scp').onclick=()=>{shareCopy();close()};m.querySelector('#sst').onclick=story;m.querySelector('#cls').onclick=close;m.querySelector('#swa').focus()};
+ const story=async()=>{let c;try{c=await storyImg()}catch(e){return toast(ST.fail)}const url=c.toDataURL('image/png');
+  m.innerHTML=`<div class="mbox"><img src="${url}" alt="${ST.alt}"><div class="row"><button class="go" id="shs">${ST.share}</button><a class="btn" download="lance-cego-story.png" href="${url}" style="text-decoration:none;display:flex;align-items:center">${ST.dl}</a><button class="btn" id="bk2">${ST.back}</button></div><p class="note">${ST.note}</p></div>`;
+  m.querySelector('#bk2').onclick=menu;
+  m.querySelector('#shs').onclick=async()=>{try{const blob=await new Promise(r=>c.toBlob(r,'image/png')),f=new File([blob],'lance-cego-story.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else toast(ST.noshare)}catch(e){if(!e||e.name!=='AbortError')toast(ST.fail)}}};
+ menu()}
 let MT=0;const COLS=['#ff6a3d','#0f8f84','#6f5fd6','#c99a06','#c2185b','#2b7bd6'];
 function drawCmp(ppl){const idx=[1,2,4][MT],dates=[...new Set(ppl.flatMap(p=>(p.h||[]).map(r=>r[0])))].sort().slice(-14);const el=$('#ch');
  if(dates.length<1){el.innerHTML='<p class="sub">No daily results in the codes yet. They show up after each person trains and sends a new code.</p>';$('#lg').innerHTML='';return}
@@ -828,14 +926,14 @@ function vProg(){const s=streak(),t=today(),start=Object.keys(S.done).sort()[0]|
  <div class="tiles"><div class="card"><b>${s}</b><span>day streak</span></div><div class="card"><b>${S.best.streak||0}</b><span>best streak</span></div><div class="card"><b>${doneDays()}/84</b><span>plan days</span></div><div class="card"><b>${S.best.coordW30||0} · ${S.best.coordB30||0}</b><span>coordinates in 30 s (White · Black)</span></div><div class="card"><b>${S.best.mem||0}</b><span>pieces memorized at 90%</span></div><div class="card"><b>${S.best.color||0} · ${S.best.diag||0}</b><span>color · diagonals in 45 s</span></div></div>
  <div class="grid2"><div class="card"><h3>12 weeks</h3><p class="sub">Each square is one day since your first session.</p><div class="heat">${cells.map(k=>`<i class="${S.done[k]?'d':''} ${k===t?'t':''}" title="${k}"></i>`).join('')}</div>
  <h3 style="margin-top:24px">Daily results</h3>${Object.keys(S.done).length?`<table class="stack" style="margin-top:8px"><thead><tr><th>Date</th><th>Day</th><th class="n">Coord. 30 s</th><th class="n">Memory</th><th class="n">Time</th></tr></thead><tbody>${Object.keys(S.done).sort().reverse().slice(0,14).map(k=>{const d=S.done[k],m=d.m||{};return`<tr><td>${k.slice(5,7)}/${k.slice(8)}</td><td>${+d.day||''}</td><td class="n">${m.c??'–'}</td><td class="n">${m.mn?`${m.mn} pieces, ${m.ma}%`:'–'}</td><td class="n">${m.min?m.min+' min':'–'}</td></tr>`}).join('')}</tbody></table>`:'<p class="sub">Your results appear here after your first daily session.</p>'}</div>
- <div class="card"><h3>Share and compare</h3><label>Your name<input type="text" id="nm" value="${esc(S.name)}" placeholder="How others will see you"></label><p class="note" id="pv" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><div class="row"><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Share progress on WhatsApp</a><button class="btn" id="cp">Copy message</button></div>
+ <div class="card"><h3>Share and compare</h3><label>Your name<input type="text" id="nm" value="${esc(S.name)}" placeholder="How others will see you"></label><p class="note" id="pv" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><div class="row"><button class="btn wa" id="shp">Share progress</button></div>
  <label style="display:block;margin-top:16px">Other people’s codes<textarea id="fc" placeholder="Paste one or more messages with an LC1 code (a group chat works too)"></textarea></label><button class="btn" id="fb">Add to comparison</button><p class="note">Everyone trains on their own device, at their own pace. The comparison uses the latest code each person sent, with results from their last 14 days.</p>
  <div id="cmp"></div></div></div>
+ <div class="card" style="margin-top:18px"><h3>Records</h3><p class="sub">Daily and free training both count, kept separately for each setting.</p>${(()=>{const rs=Object.values(S.rec||{}).filter(r=>r&&r.rx&&EXN[r.rx.x]);if(!rs.length)return'<p class="note">Your records show up here after your first exercise.</p>';const ord=Object.keys(EXN);rs.sort((a,b)=>ord.indexOf(a.rx.x)-ord.indexOf(b.rx.x)||b.v-a.v);return`<table class="stack"><thead><tr><th>Exercise</th><th>Settings</th><th class="n">Record</th><th class="n">Date</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${esc(EXN[r.rx.x])}</td><td>${esc(recDesc(r.rx))||'–'}</td><td class="n">${esc(recVal(r.rx,r.v))}</td><td class="n">${esc(String(r.d).slice(5,7)+'/'+String(r.d).slice(8))}</td></tr>`).join('')}</tbody></table>`})()}</div>
  <details class="card" style="margin-top:18px"><summary style="cursor:pointer;font:600 16px Sora">Backup and sound</summary><p class="sub">Progress lives only in this browser. Copy a backup now and then, or to switch devices.</p><div class="row"><button class="btn" id="bk">Copy backup</button><button class="btn" id="snd">Sound: ${S.sound?'on':'off'}</button></div><textarea id="rs" placeholder="Paste a backup to restore" style="margin-top:10px"></textarea><button class="btn" id="rb">Restore backup</button></details>`;
- const upd=()=>{$('#pv').textContent=shareText();$('#wa').href=waLink()};upd();
+ const upd=()=>{$('#pv').textContent=shareText()};upd();$('#shp').onclick=shareOpen;
  $('#nm').oninput=e=>{S.name=e.target.value.slice(0,30);save();upd()};
  const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Couldn’t copy; select the text and copy it.'));
- $('#cp').onclick=()=>copy(shareText(),'Message copied');
  const cmp=()=>{const fs=Object.values(S.friends);if(!fs.length){$('#cmp').innerHTML='';return}const ppl=[me,...fs];const rows=[['Day streak','s'],['Best streak','b'],['Plan days','d'],['Coordinates 30 s','c'],['Memory (pieces)','m']];
   $('#cmp').innerHTML=`<div class="scroll"><table style="margin-top:12px"><tr><th></th>${ppl.map((p,k)=>`<th class="n">${esc(p.n)}${k?`<button class="x" data-k="${esc(p.n.toLowerCase())}" aria-label="Remove ${esc(p.n)}">×</button>`:''}</th>`).join('')}</tr>${rows.map(([l,k])=>`<tr><td>${l}</td>${ppl.map(p=>`<td class="n">${+p[k]||0}</td>`).join('')}</tr>`).join('')}<tr><td class="note">Updated</td><td></td>${fs.map(f=>`<td class="n note">${esc(String(f.t).split('-').slice(1).join('/'))}</td>`).join('')}</tr></table></div>`;
   $('#cmp').insertAdjacentHTML('beforeend',`<h3 style="margin-top:20px">Day by day</h3><div class="row" id="mt" style="margin:8px 0">${[['c','Coordinates'],['mn','Memory (pieces)'],['min','Minutes']].map(([k,l],i)=>`<button class="btn${i===MT?' on':''}" data-i="${i}">${l}</button>`).join('')}</div><div id="ch"></div><div class="row note" id="lg"></div>`);
