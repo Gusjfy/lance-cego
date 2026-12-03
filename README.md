@@ -1,64 +1,20 @@
 # Lance Cego
 
-Treino diário de xadrez às cegas: coordenadas, cor das casas, diagonais, trajetos do cavalo, alcance das peças, memória de posições reais, aberturas às cegas e um plano de 12 semanas com sequência de dias.
-*Daily blindfold chess training: coordinates, square colors, diagonals, knight routes, piece reach, memory of real positions, blindfold openings and a 12-week plan with a day streak.*
+*"Lance cego" is Portuguese for "blind move".*
 
-**Acesse / Open:** https://gusjfy.github.io/lance-cego/
+**Open the app:** https://gusjfy.github.io/lance-cego/ · [Português ↓](#português)
 
-O app abre no idioma do seu navegador e tem um botão PT/EN no topo. O progresso fica salvo só no seu navegador; use Progresso → Backup para trocar de aparelho.
-*The app opens in your browser's language and has a PT/EN button at the top. Progress is saved only in your browser; use Progress → Backup to switch devices.*
+Daily blindfold chess training: coordinates, square colors, diagonals, knight routes, piece reach, memory of real positions, blindfold openings and a 12-week plan with a day streak. Challenge friends to rebuild a position from memory and compare progress on a leaderboard.
 
----
+The app opens in your browser's language and has a PT/EN button at the top. Without an account, progress stays in your browser. With an account (email or Google), it syncs across devices and unlocks the friends leaderboard and position challenges.
 
-## Usar as peças do chess.com no app (PT)
+## How it was made
 
-As imagens pertencem ao chess.com. Use só para você, no seu navegador, e não publique os arquivos.
+Built by Gus with help from Anthropic's [Claude](https://claude.ai): the idea, the training plan and the testing were mine; much of the code was written by Claude from my instructions and feedback from early users.
 
-### 1. Pegar os links das peças
+Accounts and sync use [Supabase](https://supabase.com). Default pieces: "cburnett" set by Colin M. L. Burnett (GPLv2+ / CC BY-SA 3.0); the Wood set is an adaptation of it under the same license.
 
-1. Abra o [chess.com](https://www.chess.com) já logado, com o tema de peças que você usa (Configurações → Tabuleiro e peças).
-2. Abra um tabuleiro na posição inicial, por exemplo em [chess.com/analysis](https://www.chess.com/analysis).
-3. Aperte **F12** (ou clique com o botão direito numa peça → **Inspecionar**) e vá na aba **Console**.
-4. Cole a linha abaixo e aperte Enter:
-
-   ```js
-   [...new Set([...document.querySelectorAll('.piece')].map(p=>getComputedStyle(p).backgroundImage))].join('\n')
-   ```
-
-   > **Sobre o aviso do Chrome:** ao colar, o Chrome mostra um aviso para não colar no Console código que você não entende. O aviso é correto e vale sempre: golpistas usam esse truque para roubar contas.
-   >
-   > O que esta linha faz: lê o endereço da imagem de cada peça que está na tela e mostra a lista. Ela não envia nada para lugar nenhum, não clica em nada e não mexe na sua conta. Se quiser conferir, peça para alguém de confiança ou para uma IA explicar a linha antes.
-   >
-   > Para liberar a colagem, digite `allow pasting` (ou `permitir colar`), aperte Enter e cole de novo. **Só faça isso com código que você entende.**
-   >
-   > **Prefere não usar o Console?** Clique com o botão direito numa peça → **Inspecionar**. No painel **Styles** (Estilos), procure `background-image: url(...)`, clique com o botão direito no link e abra em nova aba. Depois troque o final do link para as outras peças (passo 2).
-
-5. Vão aparecer 12 links parecidos com:
-   `https://images.chesscomfiles.com/chess-themes/pieces/neo/150/wk.png`
-   O trecho `neo` é o nome do seu tema. O final do arquivo diz a peça: `w` = brancas, `b` = pretas; `k` rei, `q` dama, `r` torre, `b` bispo, `n` cavalo, `p` peão.
-
-### 2. Salvar as imagens
-
-Abra cada link numa aba e use **botão direito → Salvar imagem como**, mantendo o nome (`wk.png`, `bq.png`…). São 12 arquivos:
-
-`wk wq wr wb wn wp bk bq br bb bn bp` (todos `.png`)
-
-Dica: depois de abrir o primeiro, é só trocar o final do link na barra de endereço.
-
-### 3. Enviar para o app
-
-1. No app, abra **Temas**.
-2. Em **Peças**, escolha **Minhas imagens**.
-3. Clique em **Enviar várias imagens** e selecione os 12 arquivos de uma vez. O app reconhece os nomes e coloca cada peça no lugar.
-
-### Tabuleiro (opcional)
-
-- **Cores:** em Temas, use os seletores **Clara** e **Escura** para copiar as cores do seu tabuleiro.
-- **Textura (madeira, mármore…):** no chess.com, abra o editor de tabuleiro, limpe as peças, tire um print só do tabuleiro, recorte em quadrado (a1 embaixo à esquerda) e envie em **Imagem do tabuleiro**.
-
----
-
-## Using your chess.com pieces in the app (EN)
+## Using your chess.com pieces in the app
 
 The images belong to chess.com. Use them only for yourself, in your own browser, and don't publish the files.
 
@@ -106,4 +62,62 @@ Tip: after opening the first one, just change the end of the link in the address
 
 ---
 
-Peças padrão / default pieces: “cburnett” set by Colin M. L. Burnett (GPLv2+ / CC BY-SA 3.0); the Wood set is an adaptation of it under the same license.
+## Português
+
+**Abra o app:** https://gusjfy.github.io/lance-cego/
+
+Treino diário de xadrez às cegas: coordenadas, cor das casas, diagonais, trajetos do cavalo, alcance das peças, memória de posições reais, aberturas às cegas e um plano de 12 semanas com sequência de dias. Desafie amigos a remontar uma posição de memória e compare o progresso no ranking.
+
+O app abre no idioma do seu navegador e tem um botão PT/EN no topo. Sem conta, o progresso fica só no seu navegador. Com conta (e-mail ou Google), ele sincroniza entre aparelhos e libera o ranking com amigos e os desafios de posição.
+
+### Como foi feito
+
+Feito por Gus com a ajuda do [Claude](https://claude.ai), da Anthropic: a ideia, o plano de treino e os testes foram meus; boa parte do código foi escrita pelo Claude a partir das minhas instruções e do feedback de quem usou.
+
+Contas e sincronização usam [Supabase](https://supabase.com). Peças padrão: conjunto "cburnett" de Colin M. L. Burnett (GPLv2+ / CC BY-SA 3.0); o conjunto Madeira é uma adaptação dele, sob a mesma licença.
+
+### Usar as peças do chess.com no app
+
+As imagens pertencem ao chess.com. Use só para você, no seu navegador, e não publique os arquivos.
+
+#### 1. Pegar os links das peças
+
+1. Abra o [chess.com](https://www.chess.com) já logado, com o tema de peças que você usa (Configurações → Tabuleiro e peças).
+2. Abra um tabuleiro na posição inicial, por exemplo em [chess.com/analysis](https://www.chess.com/analysis).
+3. Aperte **F12** (ou clique com o botão direito numa peça → **Inspecionar**) e vá na aba **Console**.
+4. Cole a linha abaixo e aperte Enter:
+
+   ```js
+   [...new Set([...document.querySelectorAll('.piece')].map(p=>getComputedStyle(p).backgroundImage))].join('\n')
+   ```
+
+   > **Sobre o aviso do Chrome:** ao colar, o Chrome mostra um aviso para não colar no Console código que você não entende. O aviso é correto e vale sempre: golpistas usam esse truque para roubar contas.
+   >
+   > O que esta linha faz: lê o endereço da imagem de cada peça que está na tela e mostra a lista. Ela não envia nada para lugar nenhum, não clica em nada e não mexe na sua conta. Se quiser conferir, peça para alguém de confiança ou para uma IA explicar a linha antes.
+   >
+   > Para liberar a colagem, digite `allow pasting` (ou `permitir colar`), aperte Enter e cole de novo. **Só faça isso com código que você entende.**
+   >
+   > **Prefere não usar o Console?** Clique com o botão direito numa peça → **Inspecionar**. No painel **Styles** (Estilos), procure `background-image: url(...)`, clique com o botão direito no link e abra em nova aba. Depois troque o final do link para as outras peças (passo 2).
+
+5. Vão aparecer 12 links parecidos com:
+   `https://images.chesscomfiles.com/chess-themes/pieces/neo/150/wk.png`
+   O trecho `neo` é o nome do seu tema. O final do arquivo diz a peça: `w` = brancas, `b` = pretas; `k` rei, `q` dama, `r` torre, `b` bispo, `n` cavalo, `p` peão.
+
+#### 2. Salvar as imagens
+
+Abra cada link numa aba e use **botão direito → Salvar imagem como**, mantendo o nome (`wk.png`, `bq.png`…). São 12 arquivos:
+
+`wk wq wr wb wn wp bk bq br bb bn bp` (todos `.png`)
+
+Dica: depois de abrir o primeiro, é só trocar o final do link na barra de endereço.
+
+#### 3. Enviar para o app
+
+1. No app, abra **Temas**.
+2. Em **Peças**, escolha **Minhas imagens**.
+3. Clique em **Enviar várias imagens** e selecione os 12 arquivos de uma vez. O app reconhece os nomes e coloca cada peça no lugar.
+
+#### Tabuleiro (opcional)
+
+- **Cores:** em Temas, use os seletores **Clara** e **Escura** para copiar as cores do seu tabuleiro.
+- **Textura (madeira, mármore…):** no chess.com, abra o editor de tabuleiro, limpe as peças, tire um print só do tabuleiro, recorte em quadrado (a1 embaixo à esquerda) e envie em **Imagem do tabuleiro**.
