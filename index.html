@@ -143,7 +143,7 @@ table{border-collapse:collapse;width:100%}.btn.on{background:var(--ink);color:va
 .drag{position:fixed;z-index:60;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transform:scale(1.12)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;display:grid;place-items:center;padding:16px}.mbox{background:var(--card);border-radius:16px;padding:16px;max-width:420px;width:100%;display:grid;gap:12px;max-height:100%;overflow:auto}.mbox img{width:100%;max-height:62vh;object-fit:contain;border-radius:10px;background:#120d0a}.mbox .row{justify-content:center}
 .acct{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:4px;border-radius:12px}.seg .btn{background:transparent;min-height:40px}.seg .btn.on{background:#ff6a3d;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}#af label{display:grid;gap:6px;font-weight:600}#af .note{font-weight:400;margin:0}
-.lbtab{width:100%}.fbox{margin-top:18px;padding:16px;border-radius:14px;background:var(--soft)}.fbox .btn{background:var(--card)}.fbox input[type=text]{background:var(--card)}#v-progresso h3+label{display:block;margin-top:14px}label>input[type=text],label>textarea{margin-top:6px}.acb{min-height:44px;min-width:44px;border-radius:99px;padding:0 16px;font:600 14px Sora;border:0;background:#ff6a3d;color:#fff;cursor:pointer}.acb svg{display:none;width:20px;height:20px}@media(max-width:600px){.acb:not(.in){padding:0;width:44px}.acb:not(.in) span{display:none}.acb:not(.in) svg{display:block;margin:auto}}.acb.in{background:var(--soft);color:inherit;padding:0;width:44px;font-size:17px}.lbs{cursor:pointer;font:600 20px Sora;list-style-position:inside}#lbt .btn{min-height:48px;font-size:16px}.chips{gap:6px}.chips .btn{min-height:34px;padding:0 14px;font-size:13px;border-radius:99px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}.chips .btn.on{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px #ff6a3d}.lbtab tr.me td{background:var(--soft);font-weight:600}.code{font:700 20px Sora;letter-spacing:.14em}
+header,.stage .bw,.pal{-webkit-user-select:none;user-select:none}.lbtab{width:100%}.nb{margin-left:6px;background:#ff6a3d;color:#fff;border-radius:99px;font:600 12px Sora;padding:1px 7px;line-height:18px}.chrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.chrow>div:first-child{display:grid;gap:2px}.card h3+.chrow{border-top:0}.fbox{margin-top:18px;padding:16px;border-radius:14px;background:var(--soft)}.fbox .btn{background:var(--card)}.fbox input[type=text]{background:var(--card)}#v-progresso h3+label{display:block;margin-top:14px}label>input[type=text],label>textarea{margin-top:6px}.acb{min-height:44px;min-width:44px;border-radius:99px;padding:0 16px;font:600 14px Sora;border:0;background:#ff6a3d;color:#fff;cursor:pointer}.acb svg{display:none;width:20px;height:20px}@media(max-width:600px){.acb:not(.in){padding:0;width:44px}.acb:not(.in) span{display:none}.acb:not(.in) svg{display:block;margin:auto}}.acb.in{background:var(--soft);color:inherit;padding:0;width:44px;font-size:17px}.lbs{cursor:pointer;font:600 20px Sora;list-style-position:inside}#lbt .btn{min-height:48px;font-size:16px}.chips{gap:6px}.chips .btn{min-height:34px;padding:0 14px;font-size:13px;border-radius:99px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}.chips .btn.on{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px #ff6a3d}.lbtab tr.me td{background:var(--soft);font-weight:600}.code{font:700 20px Sora;letter-spacing:.14em}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;z-index:50;animation:vin .25s}
 .conf{position:absolute;top:-10px;width:10px;height:14px;z-index:8;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
@@ -155,7 +155,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 30px;font-size:13p
 </style><script>(function(){const f=()=>{const w=innerWidth,h=innerHeight,z=Math.min(w/1920,h/1000);document.documentElement.style.zoom=w>1920&&z>1.05?z.toFixed(3):""};f();addEventListener("resize",f)})()</script></head><body>
 <header>
  <a class="brand" href="#hoje"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#b0835a"/><path d="M0 0h16v16H0zM16 16h16v16H16z" fill="#eed9b6" opacity=".9"/><circle cx="16" cy="16" r="8" fill="#1d1a17"/><circle cx="16" cy="16" r="3" fill="#ff6a3d"/></svg>Lance Cego</a>
- <nav><a href="#hoje">Hoje</a><a href="#treino">Treinar</a><a href="#plano">Plano</a><a href="#progresso">Progresso</a><a href="#temas">Temas</a></nav>
+ <nav><a href="#hoje">Hoje</a><a href="#treino">Treinar</a><a href="#plano">Plano</a><a href="#progresso">Progresso</a><a href="#desafios">Desafios</a><a href="#temas">Temas</a></nav>
  <button class="lang" id="lang"></button><div class="chip" id="chip" title="Dias seguidos"><svg viewBox="0 0 24 28"><path d="M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 4 0-4-1-7 2-11z" fill="#ff6a3d"/><path d="M12 14c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 1 2 0-2 0-3 1-5z" fill="#ffc15c"/></svg><span id="chipn">0</span></div>
  <button class="acb" id="acb" hidden></button>
 </header>
@@ -169,6 +169,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 30px;font-size:13p
 </section>
 <section class="view" id="v-plano"></section>
 <section class="view" id="v-progresso"></section>
+<section class="view" id="v-desafios"></section>
 <section class="view" id="v-temas"></section>
 </main>
 <footer>Peças: conjunto “cburnett” de Colin M. L. Burnett (GPLv2+ / CC BY-SA 3.0); a versão Madeira é uma adaptação dele, sob a mesma licença. Seu progresso fica salvo neste navegador.</footer>
@@ -177,7 +178,7 @@ const PIECES={"wK": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53M
 const SBU="https://zgysblffbnmqktxvbeai.supabase.co",SBK="sb_publishable_YVK8wX03eEti2DtnD5lXLQ_OuiOjq8j";
 let LANG;try{LANG=localStorage.getItem('lancecego-lang')}catch(e){}if(LANG!=='pt'&&LANG!=='en')LANG=/^pt/i.test(navigator.language||'')?'pt':'en';
 {const b=document.getElementById('lang');b.textContent=LANG==='pt'?'EN':'PT';b.title=LANG==='pt'?'Switch to English':'Mudar para português';b.setAttribute('aria-label',b.title);b.onclick=()=>{try{localStorage.setItem('lancecego-lang',LANG==='pt'?'en':'pt')}catch(e){}location.reload()}}
-if(LANG==='en'){document.documentElement.lang='en';const n=document.querySelectorAll('nav a');['Today','Train','Plan','Progress','Themes'].forEach((t,i)=>n[i].textContent=t);document.querySelector('footer').textContent="Pieces: \u201ccburnett\u201d set by Colin M. L. Burnett (GPLv2+ / CC BY-SA 3.0); the Wood set is an adaptation of it under the same license. Your progress is saved in this browser.";document.getElementById('chip').title='Day streak'}
+if(LANG==='en'){document.documentElement.lang='en';const n=document.querySelectorAll('nav a');['Today','Train','Plan','Progress','Challenges','Themes'].forEach((t,i)=>n[i].textContent=t);document.querySelector('footer').textContent="Pieces: \u201ccburnett\u201d set by Colin M. L. Burnett (GPLv2+ / CC BY-SA 3.0); the Wood set is an adaptation of it under the same license. Your progress is saved in this browser.";document.getElementById('chip').title='Day streak'}
 if(LANG==='pt'){
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -492,7 +493,7 @@ async function storyImg(){const D=storyData(),W=1080,H=1920,c=document.createEle
  try{await Promise.all([document.fonts.load('700 80px Sora'),document.fonts.load('600 40px Sora'),document.fonts.load('500 40px Inter')])}catch(e){}
  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b2019');bg.addColorStop(1,'#120d0a');g.fillStyle=bg;g.fillRect(0,0,W,H);
  const q=W/8;for(let r=0;r<8;r++)for(let f=0;f<8;f++){g.fillStyle=(r+f)%2?'rgba(176,131,90,.16)':'rgba(238,217,182,.08)';g.fillRect(f*q,r*q,q,q)}
- const fd=g.createLinearGradient(0,0,0,W+40);fd.addColorStop(0,'rgba(18,13,10,.15)');fd.addColorStop(1,'#16100c');g.fillStyle=fd;g.fillRect(0,0,W,W+40);
+ const fd=g.createLinearGradient(0,0,0,H);fd.addColorStop(0,'rgba(20,14,11,.15)');fd.addColorStop(.45,'rgba(20,14,11,.9)');fd.addColorStop(.58,'rgb(20,14,11)');fd.addColorStop(1,'rgb(18,13,10)');g.fillStyle=fd;g.fillRect(0,0,W,H);
  g.textAlign='center';g.fillStyle='#f1e9df';g.font='700 58px Sora';g.fillText('Lance Cego',W/2,140);
  const lit=!!S.done[today()];g.save();g.translate(W/2-140,215);g.scale(11.7,11.7);g.globalAlpha=lit?1:.4;g.fillStyle='#ff6a3d';g.fill(new Path2D('M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 4 0-4-1-7 2-11z'));g.fillStyle='#ffc15c';g.fill(new Path2D('M12 14c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 1 2 0-2 0-3 1-5z'));g.restore();
  g.fillStyle='#fff';g.font='700 230px Sora';g.fillText(String(D.s),W/2,800);
@@ -567,13 +568,13 @@ function authOpen(){const m=document.createElement('div');m.className='modal';m.
  q('#af').onsubmit=async e=>{e.preventDefault();const em=q('#ae').value.trim(),pw=q('#ap').value,nm=q('#anm').value.trim().slice(0,30);
   if(up&&!nm)return err(AT.needname);if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<6)return err(AT.short);err('');const bs=m.querySelectorAll('button');bs.forEach(b=>b.disabled=true);
   try{const j=up?await sbf('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:em,password:pw})},false):await sbf('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})},false);
-   if(!j||!j.access_token){err(AT.confirm);return}setSess(j);if(up&&nm){S.name=nm;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}close();await cloudSync();toast(SYNC.err?AT.syncerr+SYNC.err:up?AT.created:AT.in);try{await boardPull()}catch(e){}if(location.hash==='#progresso')vProg()}
+   if(!j||!j.access_token){err(AT.confirm);return}setSess(j);if(up&&nm){S.name=nm;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}close();await cloudSync();toast(SYNC.err?AT.syncerr+SYNC.err:up?AT.created:AT.in);try{await boardPull()}catch(e){}await chPull();if(location.hash==='#progresso')vProg();if(location.hash==='#desafios')vDes()}
   catch(e){err(authErr(e))}finally{bs.forEach(b=>b.disabled=false)}};
  mode(false)}
 function bindAcct(){const ao=$('#aopen');if(ao)ao.onclick=authOpen;
- if($('#aout')){syncLbl();renderLB();$('#apn').onchange=e=>{const v=e.target.value.trim().slice(0,30);if(!v){e.target.value=S.name;return}S.name=v;save();updAcb();const o=$('#nm');if(o)o.value=v;toast(AT.saved);cloudSync().then(()=>boardPull()).then(()=>renderLB()).catch(()=>{})};$('#aout').onclick=async()=>{try{await sbf('/auth/v1/logout',{method:'POST'})}catch(e){}AU=null;authSave();BOARD=[];BT=0;FR=new Set();MYC='';updAcb();toast(AT.out);vProg()};
+ if($('#aout')){syncLbl();renderLB();$('#apn').onchange=e=>{const v=e.target.value.trim().slice(0,30);if(!v){e.target.value=S.name;return}S.name=v;save();updAcb();const o=$('#nm');if(o)o.value=v;toast(AT.saved);cloudSync().then(()=>boardPull()).then(()=>renderLB()).catch(()=>{})};$('#aout').onclick=async()=>{try{await sbf('/auth/v1/logout',{method:'POST'})}catch(e){}AU=null;authSave();BOARD=[];BT=0;FR=new Set();MYC='';CHL=[];CHN=false;chBadge();updAcb();toast(AT.out);vProg()};
   $('#syn').onclick=async()=>{await cloudSync();try{await boardPull()}catch(e){}if(location.hash==='#progresso')vProg();toast(SYNC.err?AT.syncerr+SYNC.err:AT.synced)};
-  if(Date.now()-BT>60000){BT=Date.now();boardPull().then(()=>{if(location.hash==='#progresso')vProg()}).catch(()=>{})}}}
+  if(Date.now()-BT>5000){BT=Date.now();boardPull().then(()=>{if(location.hash==='#progresso')vProg()}).catch(()=>{})}}}
 
 const LT={title:'Ranking',fr:'Amigos',all:'Geral',ms:[['s','Sequência'],['d','Dias do plano'],['c','Coordenadas 30 s'],['m','Memória'],['b','Maior sequência']],ord:i=>i+'º',you:'você',mycode:'Seu código de amigo',copy:'Copiar',copied:'Código copiado',ph:'Código do amigo',add:'Adicionar',added:n=>n+' agora é seu amigo',empty:'Adicione amigos pelo código para ver o ranking entre vocês.',note:'Quando alguém adiciona seu código, vocês viram amigos dos dois lados.',nf:'Código não encontrado',own:'Esse é o seu código',rm:n=>'Remover '+n,removed:n=>n+' saiu dos seus amigos',invite:c=>`Me adiciona como amigo (Progresso → Ranking): ${c}`};
 let FR=new Set(),MYC='',LBT='f',LBM=0;
@@ -593,6 +594,82 @@ function renderLB(){const el=$('#lb');if(!el)return;if(!AU){el.remove();return}c
  const f=$('#lbf');if(f)f.onsubmit=async e=>{e.preventDefault();const v=$('#lbi').value.trim().toUpperCase();if(!v)return;
   try{const n=await sbf('/rest/v1/rpc/add_friend',{method:'POST',body:JSON.stringify({friend_code:v})});await boardPull();toast(LT.added(n||v));vProg()}
   catch(e){const m=String(e.message);toast(/code_not_found/.test(m)?LT.nf:/own_code/.test(m)?LT.own:authErr(e))}}}
+
+const CT={nav:'Desafios',title:'Desafios',lead:'Monte uma posição, mande para um amigo e veja quantas peças ele consegue remontar de memória.',create:'Criar desafio',createSub:'Monte a posição no tabuleiro ou sorteie uma de partida real. Você escolhe quanto tempo a pessoa pode olhar.',received:'Recebidos',sent:'Enviados',none:'Nada por aqui ainda.',login:'Entre na conta para receber desafios dos amigos. Sem conta, dá para mandar e resolver desafios por link.',loginBtn:'Entrar ou criar conta',solve:'Resolver',waiting:'Aguardando',revenge:'Revanche',del:'Apagar',pcs:n=>n+(n===1?' peça':' peças'),secs:s=>s+' s para olhar',from:n=>'De '+n,to:n=>'Para '+n,score:(c,n)=>c+'/'+n,
+ build:'Montar desafio',buildSub:'Arraste as peças para o tabuleiro, ou escolha a peça e clique na casa. Para tirar, arraste para fora ou clique de novo.',rand:'Sortear posição real',clear:'Limpar',count:'peças no tabuleiro',time:'Tempo para olhar',send:'Enviar desafio',min2:'Coloque pelo menos 2 peças.',kings:'No máximo um rei de cada cor.',
+ sendTitle:'Enviar desafio',toFriend:'Mandar para um amigo',noFriends:'Adicione amigos pelo código em Progresso para mandar direto.',needLogin:'Entre na conta para mandar direto para amigos.',orLink:'Ou mande o link',copyLink:'Copiar link',wa:'Enviar no WhatsApp',copied:'Link copiado',sentTo:n=>'Desafio enviado para '+n,close:'Fechar',
+ waMsg:(n,k,u)=>`♟ Desafio no Lance Cego: memorize ${k} peças e remonte a posição. Quem acerta mais?\n${u}`,
+ chOf:n=>'Desafio de '+n,memo:(k,s)=>`Memorize ${k} peças. Você tem ${s} s.`,ready:'Já memorizei',memCap:'Memorize',place:'Recoloque as peças',placeSub:'Arraste a peça até a casa, ou escolha a peça e clique na casa. Para tirar, arraste para fora do tabuleiro ou clique de novo.',eraser:'Borracha',placed:k=>'de '+k+' colocadas',check:'Conferir',
+ perfect:'Posição perfeita!',good:'Muito bem',keep:'Continue firme',right:'peças certas',wrongSq:w=>w+(w===1?' casa errada':' casas erradas'),resSent:n=>'Resultado enviado para '+n,resWa:'Mandar resultado no WhatsApp',resMsg:(c,n)=>`♟ Fiz seu desafio no Lance Cego: acertei ${c} de ${n} peças.`,another:'Criar um desafio',back:'Voltar para Desafios',bad:'Esse link de desafio não é válido.',someone:'um amigo',newOnes:n=>n===1?'Você tem 1 desafio para resolver':'Você tem '+n+' desafios para resolver',srcReal:'posição real'};
+let CHL=[],CHT=0,CHN=false;
+function chEnc(c){return btoa(unescape(encodeURIComponent(JSON.stringify(c)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function chDec(t){try{const o=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));return chOk(o)}catch(e){return null}}
+function chOk(o){if(!o||typeof o!=='object'||typeof o.p!=='string')return null;const pos={};for(const t of o.p.split(' ')){const m=/^([wb][KQRBNP])([a-h][1-8])$/.exec(t);if(!m)return null;pos[m[2]]=m[1]}const k=Object.keys(pos).length;if(k<2||k>32)return null;
+ return{pos,s:Math.max(3,Math.min(60,+o.s||10)),f:String(o.f||'').slice(0,30),src:String(o.src||'').slice(0,80)}}
+const chPack=(pos,s,src)=>({p:Object.entries(pos).map(([q,pc])=>pc+q).join(' '),s,f:S.name||'',src:src||''});
+const chLink=d=>APP+'#desafio='+chEnc(d);
+function chName(uid){const r=BOARD.find(x=>x&&x.user_id===uid);return r?String(r.name||'?').slice(0,30):CT.someone}
+async function chPull(){if(!cloudOn()||!AU)return;try{if(!BOARD.length)await boardPull();const r=await sbf('/rest/v1/challenges?select=id,from_id,to_id,data,result,created_at,solved_at&order=created_at.desc&limit=60');CHL=Array.isArray(r)?r:[];CHT=Date.now();chBadge()}catch(e){}}
+function chPending(){return AU?CHL.filter(c=>c.to_id===AU.uid&&!c.result):[]}
+function chBadge(){const a=document.querySelector('nav a[href="#desafios"]');if(!a)return;let b=a.querySelector('.nb');const n=chPending().length;if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='nb';a.appendChild(b)}b.textContent=n;
+ if(!CHN){CHN=true;toast(CT.newOnes(n))}}
+function chRow(c,mine){const d=chOk(c.data)||{pos:{},s:0},k=Object.keys(d.pos).length,who=mine?CT.to(chName(c.to_id)):CT.from(chName(c.from_id)),r=c.result;
+ const right=r?`<b>${CT.score(+r.c||0,+r.n||k)}</b>${mine?'':` <button class="btn" data-rv="${esc(c.id)}">${CT.revenge}</button>`}`:mine?`<span class="note">${CT.waiting}</span>`:`<button class="go" data-sv="${esc(c.id)}">${CT.solve}</button>`;
+ return`<div class="chrow"><div><b>${esc(who)}</b><span class="note">${CT.pcs(k)} · ${CT.secs(d.s)} · ${esc(String(c.created_at).slice(8,10)+'/'+String(c.created_at).slice(5,7))}</span></div><div class="row" style="align-items:center;gap:8px">${right}<button class="x" data-dl="${esc(c.id)}" aria-label="${CT.del}">×</button></div></div>`}
+function vDes(){const v=$('#v-desafios');if(!v)return;const on=cloudOn()&&AU,rec=on?CHL.filter(c=>c.to_id===AU.uid):[],snt=on?CHL.filter(c=>c.from_id===AU.uid):[];
+ v.innerHTML=`<h2>${CT.title}</h2><p class="sub" style="max-width:70ch">${CT.lead}</p>
+ <div class="grid2"><div class="card"><h3>${CT.create}</h3><p class="sub">${CT.createSub}</p><button class="go" id="chn">${CT.create}</button></div>
+ <div class="card"><h3>${CT.received}</h3>${on?(rec.length?rec.map(c=>chRow(c,false)).join(''):`<p class="note">${CT.none}</p>`):`<p class="sub">${CT.login}</p>${cloudOn()?`<button class="btn" id="chl">${CT.loginBtn}</button>`:''}`}</div></div>
+ ${on?`<div class="card" style="margin-top:18px"><h3>${CT.sent}</h3>${snt.length?snt.map(c=>chRow(c,true)).join(''):`<p class="note">${CT.none}</p>`}</div>`:''}`;
+ $('#chn').onclick=()=>chBuild();const l=$('#chl');if(l)l.onclick=authOpen;
+ $$('#v-desafios [data-sv]').forEach(b=>b.onclick=()=>{const c=CHL.find(x=>x.id===b.dataset.sv),d=c&&chOk(c.data);if(d)chSolve(d,c)});
+ $$('#v-desafios [data-rv]').forEach(b=>b.onclick=()=>{const c=CHL.find(x=>x.id===b.dataset.rv),d=c&&chOk(c.data);if(d)chSendTo(c.from_id,chPack(d.pos,d.s,d.src))});
+ $$('#v-desafios [data-dl]').forEach(b=>b.onclick=async()=>{try{await sbf('/rest/v1/challenges?id=eq.'+encodeURIComponent(b.dataset.dl),{method:'DELETE'});CHL=CHL.filter(x=>x.id!==b.dataset.dl);chBadge();vDes()}catch(e){toast(authErr(e))}});
+ if(on&&Date.now()-CHT>3000){CHT=Date.now();chPull().then(()=>{if(location.hash==='#desafios')vDes()})}}
+function chTake(cleanup){R=null;STOP&&STOP();STOP=()=>{B.onClick=null;B.el.classList.remove('placing');cleanup&&cleanup()};if(location.hash!=='#treino')location.hash='treino'}
+function chPalette(placed,k,onChange){let sel='wK';const pal=`<div class="pal" id="pal">${ALL.map(x=>`<button data-p="${x}" aria-label="${nm(x)}"><img src="${esc(src(x))}" alt=""></button>`).join('')}<button class="er" data-p="x" aria-label="${CT.eraser}"><span class="row" style="gap:6px;justify-content:center"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M4 16l8-8 6 6-6 6H8zM12 20h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>${CT.eraser}</span></button></div>`;
+ const bind=()=>{const mark=()=>$$('#pal button').forEach(b=>b.classList.toggle('on',b.dataset.p===sel));mark();
+  const setP=(s,pc)=>{if(pc){placed[s]=pc;B.put(s,pc)}else{delete placed[s];B.put(s,null)}onChange()};
+  const tap=s=>{if(sel==='x'||placed[s]===sel)setP(s,null);else setP(s,sel)};B.el.classList.add('placing');
+  $$('#pal button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();sel=b.dataset.p;mark();if(sel!=='x')drag(e,sel,to=>{if(to)setP(to,sel)})});
+  B.onClick=(s,q,e)=>{const pc=placed[s];if(!pc)return tap(s);const im=q.querySelector('.pc');if(im)im.style.opacity=.3;drag(e,pc,to=>{if(to===s){if(im)im.style.opacity='';return}setP(s,null);if(to)setP(to,pc)},()=>{if(im)im.style.opacity='';tap(s)})}};
+ return{html:pal,bind}}
+function chBuild(pre){chTake();setup(false,true);cap(CT.build);const placed={...(pre||{})};Object.entries(placed).forEach(([s,pc])=>B.put(s,pc));let srcTxt='';
+ const P=chPalette(placed,0,()=>{$('#sc').textContent=Object.keys(placed).length;srcTxt=''});
+ panel(`<h3>${CT.build}</h3><p class="sub">${CT.buildSub}</p>${P.html}<div class="stats"><b id="sc">${Object.keys(placed).length}</b>${CT.count}</div>
+ <div class="row" style="align-items:center"><select id="chk" aria-label="${CT.count}" style="width:auto">${[4,5,6,7,8,9,10,11,12,14,16].map(n=>`<option value="${n}"${n===8?' selected':''}>${CT.pcs(n)}</option>`).join('')}</select><button class="btn" id="chr">${CT.rand}</button><button class="btn" id="chc">${CT.clear}</button></div>
+ <label style="display:block;margin-top:12px">${CT.time}<select id="cht">${[5,8,10,15,20,30].map(s=>`<option value="${s}"${s===10?' selected':''}>${s} s</option>`).join('')}</select></label>
+ <button class="go" id="chs" style="margin-top:12px">${CT.send}</button>`);
+ P.bind();
+ $('#chr').onclick=()=>{const RP=realPos(+$('#chk').value);Object.keys(placed).forEach(s=>delete placed[s]);B.clear();Object.entries(RP.pos).forEach(([s,pc],i)=>{placed[s]=pc;setTimeout(()=>B.put(s,pc),i*40)});$('#sc').textContent=Object.keys(RP.pos).length;srcTxt=RP.src};
+ $('#chc').onclick=()=>{Object.keys(placed).forEach(s=>delete placed[s]);B.clear();$('#sc').textContent=0;srcTxt=''};
+ $('#chs').onclick=()=>{const k=Object.keys(placed).length;if(k<2)return toast(CT.min2);const v=Object.values(placed);if(v.filter(x=>x==='wK').length>1||v.filter(x=>x==='bK').length>1)return toast(CT.kings);chSendOpen(chPack(placed,+$('#cht').value,srcTxt))}}
+async function chSendTo(uid,d){try{await sbf('/rest/v1/challenges',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({to_id:uid,data:d})});toast(CT.sentTo(chName(uid)));CHT=0;await chPull();return true}catch(e){toast(authErr(e));return false}}
+async function chSendOpen(d){const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m);
+ const close=()=>{m.remove();document.removeEventListener('keydown',ek)},ek=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',ek);m.onclick=e=>{if(e.target===m)close()};
+ if(cloudOn()&&AU){try{await boardPull()}catch(e){}}
+ const on=cloudOn()&&AU,fr=on?BOARD.filter(r=>r&&FR.has(r.user_id)):[],url=chLink(d);
+ m.innerHTML=`<div class="mbox" style="max-width:420px"><h3 style="margin:0">${CT.sendTitle}</h3>
+ <div><p class="note" style="margin:0 0 8px">${CT.toFriend}</p>${on?(fr.length?`<div class="row" style="gap:8px">${fr.map(r=>`<button class="btn" data-u="${esc(r.user_id)}">${esc(String(r.name||'?').slice(0,30))}</button>`).join('')}</div>`:`<p class="sub" style="margin:0">${CT.noFriends}</p>`):`<p class="sub" style="margin:0">${CT.needLogin}</p>`}</div>
+ <div><p class="note" style="margin:0 0 8px">${CT.orLink}</p><div class="row" style="gap:8px"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(CT.waMsg(d.f,d.p.split(' ').length,url))}" target="_blank" rel="noopener" style="text-decoration:none;justify-content:center">${CT.wa}</a><button class="btn" id="cpl">${CT.copyLink}</button></div></div>
+ <button class="btn" id="cls">${CT.close}</button></div>`;
+ m.querySelector('#cls').onclick=close;m.querySelector('#cpl').onclick=()=>navigator.clipboard.writeText(url).then(()=>toast(CT.copied),()=>toast(url));
+ m.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{b.disabled=true;if(await chSendTo(b.dataset.u,d)){close();location.hash='desafios'}else b.disabled=false})}
+function chSolve(d,row){let stop;chTake(()=>{stop&&stop()});setup(false,true);const pos=d.pos,items=Object.entries(pos).sort((a,b)=>order(a[1])-order(b[1])),k=items.length,who=row?chName(row.from_id):(d.f||CT.someone),placed={};
+ cap(CT.memCap);panel(`<h3>${esc(CT.chOf(who))}</h3><p class="sub">${CT.memo(k,d.s)}</p>${TB}<button class="btn" id="ready">${CT.ready}</button>`);
+ items.forEach(([s,pc],i)=>setTimeout(()=>B.put(s,pc),i*50));let started=false;
+ const go=()=>{if(started)return;started=true;stop&&stop();B.clear(true);cap(CT.place);const P=chPalette(placed,k,()=>{$('#sc').textContent=Object.keys(placed).length});
+  panel(`<h3>${CT.place}</h3><p class="sub">${CT.placeSub}</p>${P.html}<div class="stats"><b id="sc">0</b>${CT.placed(k)}</div><button class="go" id="ck">${CT.check}</button>`);P.bind();$('#ck').onclick=check};
+ const check=async()=>{B.onClick=null;B.el.classList.remove('placing');B.clear();let c=0,w=0;
+  items.forEach(([s,pc])=>{if(placed[s]===pc){c++;B.put(s,pc);B.q(s).classList.add('ok')}else{B.put(s,pc,'ghost pop');B.q(s).classList.add('miss')}});
+  Object.keys(placed).forEach(s=>{if(placed[s]!==pos[s]){w++;B.q(s).classList.add('bad');if(!pos[s])B.put(s,placed[s],'ghost')}});beep(c===k&&!w);
+  const acc=Math.round(c/Math.max(1,k+Object.keys(placed).filter(s=>!pos[s]).length)*100);
+  panel(`<h3>${c===k&&!w?CT.perfect:c>=k*.7?CT.good:CT.keep}</h3><div class="res"><b>${c}/${k}</b> ${CT.right}${w?`, ${CT.wrongSq(w)}`:''}</div>${d.src?`<p class="sub">${esc(d.src)}</p>`:''}<p class="sub" id="chm"></p>
+  <div class="row" style="gap:8px">${row?`<button class="go" id="crv">${CT.revenge}</button>`:`<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(CT.resMsg(c,k))}" target="_blank" rel="noopener" style="text-decoration:none">${CT.resWa}</a>`}<button class="btn" id="cnw">${CT.another}</button><button class="btn" id="cbk">${CT.back}</button></div>`);
+  $('#cnw').onclick=()=>chBuild();$('#cbk').onclick=()=>{STOP&&STOP();STOP=null;location.hash='desafios'};
+  if(row){$('#crv').onclick=()=>chSendTo(row.from_id,chPack(pos,d.s,d.src));
+   try{await sbf('/rest/v1/challenges?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({result:{c,n:k,w,acc},solved_at:new Date().toISOString()})});row.result={c,n:k,w,acc};chBadge();const e=$('#chm');if(e)e.textContent=CT.resSent(who)}catch(e){toast(authErr(e))}}};
+ stop=timer(d.s,go);setTimeout(()=>{const r=$('#ready');if(r)r.onclick=go},0)}
 let MT=0;const COLS=['#ff6a3d','#0f8f84','#6f5fd6','#c99a06','#c2185b','#2b7bd6'];
 function drawCmp(ppl){const idx=[1,2,4][MT],dates=[...new Set(ppl.flatMap(p=>(p.h||[]).map(r=>r[0])))].sort().slice(-14);const el=$('#ch');
  if(dates.length<1){el.innerHTML='<p class="sub">Ainda não há resultados diários nos códigos. Eles aparecem depois que cada pessoa treinar com esta versão e mandar um código novo.</p>';$('#lg').innerHTML='';return}
@@ -654,12 +731,13 @@ function vTemas(){const t=S.theme;$('#v-temas').innerHTML=`<h2>Temas: peças e t
  $$('.slots input').forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;try{IMG[i.dataset.p]=await resize(f,160,'image/png');if(saveImg())re()}catch(x){toast('Não consegui ler essa imagem')}});
  $('#pc').onclick=()=>{ALL.forEach(p=>delete IMG[p]);saveImg();re()};
  $('#tp').onchange=e=>{S.theme.tpl=e.target.value.trim();re()}}
-const VIEWS=['hoje','treino','plano','progresso','temas'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+const VIEWS=['hoje','treino','plano','progresso','desafios','temas'];
+function route(){if(/^#desafio=/.test(location.hash)){const d=chDec(location.hash.slice(9));if(d){chSolve(d,null);return}location.hash='hoje';toast(CT.bad);return}
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
  if(v!=='treino'){STOP&&STOP();STOP=null;R=null}
- if(v==='hoje')vHoje();if(v==='plano')vPlano();if(v==='progresso')vProg();if(v==='temas')vTemas();if(v==='treino'&&!R&&!STOP)free();chip();updAcb()}
+ if(v==='hoje')vHoje();if(v==='plano')vPlano();if(v==='progresso')vProg();if(v==='desafios')vDes();if(v==='temas')vTemas();if(v==='treino'&&!R&&!STOP)free();chip();updAcb()}
 addEventListener('hashchange',route);applyTheme();B.build();route();
-if(cloudOn()&&AU)cloudSync();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudOn()&&AU)cloudSync()});
+if(cloudOn()&&AU){cloudSync();chPull()}document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudOn()&&AU){cloudSync();chPull().then(()=>{if(location.hash==='#desafios')vDes()})}});
 }
 else{
 
@@ -975,7 +1053,7 @@ async function storyImg(){const D=storyData(),W=1080,H=1920,c=document.createEle
  try{await Promise.all([document.fonts.load('700 80px Sora'),document.fonts.load('600 40px Sora'),document.fonts.load('500 40px Inter')])}catch(e){}
  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b2019');bg.addColorStop(1,'#120d0a');g.fillStyle=bg;g.fillRect(0,0,W,H);
  const q=W/8;for(let r=0;r<8;r++)for(let f=0;f<8;f++){g.fillStyle=(r+f)%2?'rgba(176,131,90,.16)':'rgba(238,217,182,.08)';g.fillRect(f*q,r*q,q,q)}
- const fd=g.createLinearGradient(0,0,0,W+40);fd.addColorStop(0,'rgba(18,13,10,.15)');fd.addColorStop(1,'#16100c');g.fillStyle=fd;g.fillRect(0,0,W,W+40);
+ const fd=g.createLinearGradient(0,0,0,H);fd.addColorStop(0,'rgba(20,14,11,.15)');fd.addColorStop(.45,'rgba(20,14,11,.9)');fd.addColorStop(.58,'rgb(20,14,11)');fd.addColorStop(1,'rgb(18,13,10)');g.fillStyle=fd;g.fillRect(0,0,W,H);
  g.textAlign='center';g.fillStyle='#f1e9df';g.font='700 58px Sora';g.fillText('Lance Cego',W/2,140);
  const lit=!!S.done[today()];g.save();g.translate(W/2-140,215);g.scale(11.7,11.7);g.globalAlpha=lit?1:.4;g.fillStyle='#ff6a3d';g.fill(new Path2D('M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 4 0-4-1-7 2-11z'));g.fillStyle='#ffc15c';g.fill(new Path2D('M12 14c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 1 2 0-2 0-3 1-5z'));g.restore();
  g.fillStyle='#fff';g.font='700 230px Sora';g.fillText(String(D.s),W/2,800);
@@ -1050,13 +1128,13 @@ function authOpen(){const m=document.createElement('div');m.className='modal';m.
  q('#af').onsubmit=async e=>{e.preventDefault();const em=q('#ae').value.trim(),pw=q('#ap').value,nm=q('#anm').value.trim().slice(0,30);
   if(up&&!nm)return err(AT.needname);if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<6)return err(AT.short);err('');const bs=m.querySelectorAll('button');bs.forEach(b=>b.disabled=true);
   try{const j=up?await sbf('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:em,password:pw})},false):await sbf('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})},false);
-   if(!j||!j.access_token){err(AT.confirm);return}setSess(j);if(up&&nm){S.name=nm;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}close();await cloudSync();toast(SYNC.err?AT.syncerr+SYNC.err:up?AT.created:AT.in);try{await boardPull()}catch(e){}if(location.hash==='#progresso')vProg()}
+   if(!j||!j.access_token){err(AT.confirm);return}setSess(j);if(up&&nm){S.name=nm;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}close();await cloudSync();toast(SYNC.err?AT.syncerr+SYNC.err:up?AT.created:AT.in);try{await boardPull()}catch(e){}await chPull();if(location.hash==='#progresso')vProg();if(location.hash==='#desafios')vDes()}
   catch(e){err(authErr(e))}finally{bs.forEach(b=>b.disabled=false)}};
  mode(false)}
 function bindAcct(){const ao=$('#aopen');if(ao)ao.onclick=authOpen;
- if($('#aout')){syncLbl();renderLB();$('#apn').onchange=e=>{const v=e.target.value.trim().slice(0,30);if(!v){e.target.value=S.name;return}S.name=v;save();updAcb();const o=$('#nm');if(o)o.value=v;toast(AT.saved);cloudSync().then(()=>boardPull()).then(()=>renderLB()).catch(()=>{})};$('#aout').onclick=async()=>{try{await sbf('/auth/v1/logout',{method:'POST'})}catch(e){}AU=null;authSave();BOARD=[];BT=0;FR=new Set();MYC='';updAcb();toast(AT.out);vProg()};
+ if($('#aout')){syncLbl();renderLB();$('#apn').onchange=e=>{const v=e.target.value.trim().slice(0,30);if(!v){e.target.value=S.name;return}S.name=v;save();updAcb();const o=$('#nm');if(o)o.value=v;toast(AT.saved);cloudSync().then(()=>boardPull()).then(()=>renderLB()).catch(()=>{})};$('#aout').onclick=async()=>{try{await sbf('/auth/v1/logout',{method:'POST'})}catch(e){}AU=null;authSave();BOARD=[];BT=0;FR=new Set();MYC='';CHL=[];CHN=false;chBadge();updAcb();toast(AT.out);vProg()};
   $('#syn').onclick=async()=>{await cloudSync();try{await boardPull()}catch(e){}if(location.hash==='#progresso')vProg();toast(SYNC.err?AT.syncerr+SYNC.err:AT.synced)};
-  if(Date.now()-BT>60000){BT=Date.now();boardPull().then(()=>{if(location.hash==='#progresso')vProg()}).catch(()=>{})}}}
+  if(Date.now()-BT>5000){BT=Date.now();boardPull().then(()=>{if(location.hash==='#progresso')vProg()}).catch(()=>{})}}}
 
 const LT={title:'Leaderboard',fr:'Friends',all:'Everyone',ms:[['s','Streak'],['d','Plan days'],['c','Coordinates 30 s'],['m','Memory'],['b','Best streak']],ord:i=>i+'.',you:'you',mycode:'Your friend code',copy:'Copy',copied:'Code copied',ph:'Friend’s code',add:'Add',added:n=>n+' is now your friend',empty:'Add friends by code to see a leaderboard between you.',note:'When someone adds your code, you become friends on both sides.',nf:'Code not found',own:'That’s your own code',rm:n=>'Remove '+n,removed:n=>n+' was removed from your friends',invite:c=>`Add me as a friend (Progress → Leaderboard): ${c}`};
 let FR=new Set(),MYC='',LBT='f',LBM=0;
@@ -1076,6 +1154,82 @@ function renderLB(){const el=$('#lb');if(!el)return;if(!AU){el.remove();return}c
  const f=$('#lbf');if(f)f.onsubmit=async e=>{e.preventDefault();const v=$('#lbi').value.trim().toUpperCase();if(!v)return;
   try{const n=await sbf('/rest/v1/rpc/add_friend',{method:'POST',body:JSON.stringify({friend_code:v})});await boardPull();toast(LT.added(n||v));vProg()}
   catch(e){const m=String(e.message);toast(/code_not_found/.test(m)?LT.nf:/own_code/.test(m)?LT.own:authErr(e))}}}
+
+const CT={nav:'Challenges',title:'Challenges',lead:'Set up a position, send it to a friend and see how many pieces they can rebuild from memory.',create:'Create challenge',createSub:'Set up the position on the board or draw one from a real game. You choose how long the other person can look.',received:'Received',sent:'Sent',none:'Nothing here yet.',login:'Log in to receive challenges from friends. Without an account you can still send and solve challenges by link.',loginBtn:'Log in or sign up',solve:'Solve',waiting:'Waiting',revenge:'Rematch',del:'Delete',pcs:n=>n+(n===1?' piece':' pieces'),secs:s=>s+' s to look',from:n=>'From '+n,to:n=>'To '+n,score:(c,n)=>c+'/'+n,
+ build:'Set up challenge',buildSub:'Drag pieces onto the board, or pick a piece and click a square. To remove one, drag it off the board or click it again.',rand:'Draw a real position',clear:'Clear',count:'pieces on the board',time:'Time to look',send:'Send challenge',min2:'Place at least 2 pieces.',kings:'At most one king of each color.',
+ sendTitle:'Send challenge',toFriend:'Send to a friend',noFriends:'Add friends by code in Progress to send directly.',needLogin:'Log in to send directly to friends.',orLink:'Or send the link',copyLink:'Copy link',wa:'Send on WhatsApp',copied:'Link copied',sentTo:n=>'Challenge sent to '+n,close:'Close',
+ waMsg:(n,k,u)=>`♟ Lance Cego challenge: memorize ${k} pieces and rebuild the position. Who gets more right?\n${u}`,
+ chOf:n=>n+'’s challenge',memo:(k,s)=>`Memorize ${k} pieces. You have ${s} s.`,ready:'I’ve got it',memCap:'Memorize',place:'Put the pieces back',placeSub:'Drag a piece to its square, or pick the piece and click the square. To remove one, drag it off the board or click it again.',eraser:'Eraser',placed:k=>'of '+k+' placed',check:'Check',
+ perfect:'Perfect position!',good:'Well done',keep:'Keep at it',right:'pieces right',wrongSq:w=>w+(w===1?' wrong square':' wrong squares'),resSent:n=>'Result sent to '+n,resWa:'Send result on WhatsApp',resMsg:(c,n)=>`♟ I did your Lance Cego challenge: got ${c} of ${n} pieces right.`,another:'Create a challenge',back:'Back to Challenges',bad:'That challenge link isn’t valid.',someone:'a friend',newOnes:n=>n===1?'You have 1 challenge to solve':'You have '+n+' challenges to solve',srcReal:'real position'};
+let CHL=[],CHT=0,CHN=false;
+function chEnc(c){return btoa(unescape(encodeURIComponent(JSON.stringify(c)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function chDec(t){try{const o=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));return chOk(o)}catch(e){return null}}
+function chOk(o){if(!o||typeof o!=='object'||typeof o.p!=='string')return null;const pos={};for(const t of o.p.split(' ')){const m=/^([wb][KQRBNP])([a-h][1-8])$/.exec(t);if(!m)return null;pos[m[2]]=m[1]}const k=Object.keys(pos).length;if(k<2||k>32)return null;
+ return{pos,s:Math.max(3,Math.min(60,+o.s||10)),f:String(o.f||'').slice(0,30),src:String(o.src||'').slice(0,80)}}
+const chPack=(pos,s,src)=>({p:Object.entries(pos).map(([q,pc])=>pc+q).join(' '),s,f:S.name||'',src:src||''});
+const chLink=d=>APP+'#desafio='+chEnc(d);
+function chName(uid){const r=BOARD.find(x=>x&&x.user_id===uid);return r?String(r.name||'?').slice(0,30):CT.someone}
+async function chPull(){if(!cloudOn()||!AU)return;try{if(!BOARD.length)await boardPull();const r=await sbf('/rest/v1/challenges?select=id,from_id,to_id,data,result,created_at,solved_at&order=created_at.desc&limit=60');CHL=Array.isArray(r)?r:[];CHT=Date.now();chBadge()}catch(e){}}
+function chPending(){return AU?CHL.filter(c=>c.to_id===AU.uid&&!c.result):[]}
+function chBadge(){const a=document.querySelector('nav a[href="#desafios"]');if(!a)return;let b=a.querySelector('.nb');const n=chPending().length;if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='nb';a.appendChild(b)}b.textContent=n;
+ if(!CHN){CHN=true;toast(CT.newOnes(n))}}
+function chRow(c,mine){const d=chOk(c.data)||{pos:{},s:0},k=Object.keys(d.pos).length,who=mine?CT.to(chName(c.to_id)):CT.from(chName(c.from_id)),r=c.result;
+ const right=r?`<b>${CT.score(+r.c||0,+r.n||k)}</b>${mine?'':` <button class="btn" data-rv="${esc(c.id)}">${CT.revenge}</button>`}`:mine?`<span class="note">${CT.waiting}</span>`:`<button class="go" data-sv="${esc(c.id)}">${CT.solve}</button>`;
+ return`<div class="chrow"><div><b>${esc(who)}</b><span class="note">${CT.pcs(k)} · ${CT.secs(d.s)} · ${esc(String(c.created_at).slice(8,10)+'/'+String(c.created_at).slice(5,7))}</span></div><div class="row" style="align-items:center;gap:8px">${right}<button class="x" data-dl="${esc(c.id)}" aria-label="${CT.del}">×</button></div></div>`}
+function vDes(){const v=$('#v-desafios');if(!v)return;const on=cloudOn()&&AU,rec=on?CHL.filter(c=>c.to_id===AU.uid):[],snt=on?CHL.filter(c=>c.from_id===AU.uid):[];
+ v.innerHTML=`<h2>${CT.title}</h2><p class="sub" style="max-width:70ch">${CT.lead}</p>
+ <div class="grid2"><div class="card"><h3>${CT.create}</h3><p class="sub">${CT.createSub}</p><button class="go" id="chn">${CT.create}</button></div>
+ <div class="card"><h3>${CT.received}</h3>${on?(rec.length?rec.map(c=>chRow(c,false)).join(''):`<p class="note">${CT.none}</p>`):`<p class="sub">${CT.login}</p>${cloudOn()?`<button class="btn" id="chl">${CT.loginBtn}</button>`:''}`}</div></div>
+ ${on?`<div class="card" style="margin-top:18px"><h3>${CT.sent}</h3>${snt.length?snt.map(c=>chRow(c,true)).join(''):`<p class="note">${CT.none}</p>`}</div>`:''}`;
+ $('#chn').onclick=()=>chBuild();const l=$('#chl');if(l)l.onclick=authOpen;
+ $$('#v-desafios [data-sv]').forEach(b=>b.onclick=()=>{const c=CHL.find(x=>x.id===b.dataset.sv),d=c&&chOk(c.data);if(d)chSolve(d,c)});
+ $$('#v-desafios [data-rv]').forEach(b=>b.onclick=()=>{const c=CHL.find(x=>x.id===b.dataset.rv),d=c&&chOk(c.data);if(d)chSendTo(c.from_id,chPack(d.pos,d.s,d.src))});
+ $$('#v-desafios [data-dl]').forEach(b=>b.onclick=async()=>{try{await sbf('/rest/v1/challenges?id=eq.'+encodeURIComponent(b.dataset.dl),{method:'DELETE'});CHL=CHL.filter(x=>x.id!==b.dataset.dl);chBadge();vDes()}catch(e){toast(authErr(e))}});
+ if(on&&Date.now()-CHT>3000){CHT=Date.now();chPull().then(()=>{if(location.hash==='#desafios')vDes()})}}
+function chTake(cleanup){R=null;STOP&&STOP();STOP=()=>{B.onClick=null;B.el.classList.remove('placing');cleanup&&cleanup()};if(location.hash!=='#treino')location.hash='treino'}
+function chPalette(placed,k,onChange){let sel='wK';const pal=`<div class="pal" id="pal">${ALL.map(x=>`<button data-p="${x}" aria-label="${nm(x)}"><img src="${esc(src(x))}" alt=""></button>`).join('')}<button class="er" data-p="x" aria-label="${CT.eraser}"><span class="row" style="gap:6px;justify-content:center"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M4 16l8-8 6 6-6 6H8zM12 20h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>${CT.eraser}</span></button></div>`;
+ const bind=()=>{const mark=()=>$$('#pal button').forEach(b=>b.classList.toggle('on',b.dataset.p===sel));mark();
+  const setP=(s,pc)=>{if(pc){placed[s]=pc;B.put(s,pc)}else{delete placed[s];B.put(s,null)}onChange()};
+  const tap=s=>{if(sel==='x'||placed[s]===sel)setP(s,null);else setP(s,sel)};B.el.classList.add('placing');
+  $$('#pal button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();sel=b.dataset.p;mark();if(sel!=='x')drag(e,sel,to=>{if(to)setP(to,sel)})});
+  B.onClick=(s,q,e)=>{const pc=placed[s];if(!pc)return tap(s);const im=q.querySelector('.pc');if(im)im.style.opacity=.3;drag(e,pc,to=>{if(to===s){if(im)im.style.opacity='';return}setP(s,null);if(to)setP(to,pc)},()=>{if(im)im.style.opacity='';tap(s)})}};
+ return{html:pal,bind}}
+function chBuild(pre){chTake();setup(false,true);cap(CT.build);const placed={...(pre||{})};Object.entries(placed).forEach(([s,pc])=>B.put(s,pc));let srcTxt='';
+ const P=chPalette(placed,0,()=>{$('#sc').textContent=Object.keys(placed).length;srcTxt=''});
+ panel(`<h3>${CT.build}</h3><p class="sub">${CT.buildSub}</p>${P.html}<div class="stats"><b id="sc">${Object.keys(placed).length}</b>${CT.count}</div>
+ <div class="row" style="align-items:center"><select id="chk" aria-label="${CT.count}" style="width:auto">${[4,5,6,7,8,9,10,11,12,14,16].map(n=>`<option value="${n}"${n===8?' selected':''}>${CT.pcs(n)}</option>`).join('')}</select><button class="btn" id="chr">${CT.rand}</button><button class="btn" id="chc">${CT.clear}</button></div>
+ <label style="display:block;margin-top:12px">${CT.time}<select id="cht">${[5,8,10,15,20,30].map(s=>`<option value="${s}"${s===10?' selected':''}>${s} s</option>`).join('')}</select></label>
+ <button class="go" id="chs" style="margin-top:12px">${CT.send}</button>`);
+ P.bind();
+ $('#chr').onclick=()=>{const RP=realPos(+$('#chk').value);Object.keys(placed).forEach(s=>delete placed[s]);B.clear();Object.entries(RP.pos).forEach(([s,pc],i)=>{placed[s]=pc;setTimeout(()=>B.put(s,pc),i*40)});$('#sc').textContent=Object.keys(RP.pos).length;srcTxt=RP.src};
+ $('#chc').onclick=()=>{Object.keys(placed).forEach(s=>delete placed[s]);B.clear();$('#sc').textContent=0;srcTxt=''};
+ $('#chs').onclick=()=>{const k=Object.keys(placed).length;if(k<2)return toast(CT.min2);const v=Object.values(placed);if(v.filter(x=>x==='wK').length>1||v.filter(x=>x==='bK').length>1)return toast(CT.kings);chSendOpen(chPack(placed,+$('#cht').value,srcTxt))}}
+async function chSendTo(uid,d){try{await sbf('/rest/v1/challenges',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({to_id:uid,data:d})});toast(CT.sentTo(chName(uid)));CHT=0;await chPull();return true}catch(e){toast(authErr(e));return false}}
+async function chSendOpen(d){const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m);
+ const close=()=>{m.remove();document.removeEventListener('keydown',ek)},ek=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',ek);m.onclick=e=>{if(e.target===m)close()};
+ if(cloudOn()&&AU){try{await boardPull()}catch(e){}}
+ const on=cloudOn()&&AU,fr=on?BOARD.filter(r=>r&&FR.has(r.user_id)):[],url=chLink(d);
+ m.innerHTML=`<div class="mbox" style="max-width:420px"><h3 style="margin:0">${CT.sendTitle}</h3>
+ <div><p class="note" style="margin:0 0 8px">${CT.toFriend}</p>${on?(fr.length?`<div class="row" style="gap:8px">${fr.map(r=>`<button class="btn" data-u="${esc(r.user_id)}">${esc(String(r.name||'?').slice(0,30))}</button>`).join('')}</div>`:`<p class="sub" style="margin:0">${CT.noFriends}</p>`):`<p class="sub" style="margin:0">${CT.needLogin}</p>`}</div>
+ <div><p class="note" style="margin:0 0 8px">${CT.orLink}</p><div class="row" style="gap:8px"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(CT.waMsg(d.f,d.p.split(' ').length,url))}" target="_blank" rel="noopener" style="text-decoration:none;justify-content:center">${CT.wa}</a><button class="btn" id="cpl">${CT.copyLink}</button></div></div>
+ <button class="btn" id="cls">${CT.close}</button></div>`;
+ m.querySelector('#cls').onclick=close;m.querySelector('#cpl').onclick=()=>navigator.clipboard.writeText(url).then(()=>toast(CT.copied),()=>toast(url));
+ m.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{b.disabled=true;if(await chSendTo(b.dataset.u,d)){close();location.hash='desafios'}else b.disabled=false})}
+function chSolve(d,row){let stop;chTake(()=>{stop&&stop()});setup(false,true);const pos=d.pos,items=Object.entries(pos).sort((a,b)=>order(a[1])-order(b[1])),k=items.length,who=row?chName(row.from_id):(d.f||CT.someone),placed={};
+ cap(CT.memCap);panel(`<h3>${esc(CT.chOf(who))}</h3><p class="sub">${CT.memo(k,d.s)}</p>${TB}<button class="btn" id="ready">${CT.ready}</button>`);
+ items.forEach(([s,pc],i)=>setTimeout(()=>B.put(s,pc),i*50));let started=false;
+ const go=()=>{if(started)return;started=true;stop&&stop();B.clear(true);cap(CT.place);const P=chPalette(placed,k,()=>{$('#sc').textContent=Object.keys(placed).length});
+  panel(`<h3>${CT.place}</h3><p class="sub">${CT.placeSub}</p>${P.html}<div class="stats"><b id="sc">0</b>${CT.placed(k)}</div><button class="go" id="ck">${CT.check}</button>`);P.bind();$('#ck').onclick=check};
+ const check=async()=>{B.onClick=null;B.el.classList.remove('placing');B.clear();let c=0,w=0;
+  items.forEach(([s,pc])=>{if(placed[s]===pc){c++;B.put(s,pc);B.q(s).classList.add('ok')}else{B.put(s,pc,'ghost pop');B.q(s).classList.add('miss')}});
+  Object.keys(placed).forEach(s=>{if(placed[s]!==pos[s]){w++;B.q(s).classList.add('bad');if(!pos[s])B.put(s,placed[s],'ghost')}});beep(c===k&&!w);
+  const acc=Math.round(c/Math.max(1,k+Object.keys(placed).filter(s=>!pos[s]).length)*100);
+  panel(`<h3>${c===k&&!w?CT.perfect:c>=k*.7?CT.good:CT.keep}</h3><div class="res"><b>${c}/${k}</b> ${CT.right}${w?`, ${CT.wrongSq(w)}`:''}</div>${d.src?`<p class="sub">${esc(d.src)}</p>`:''}<p class="sub" id="chm"></p>
+  <div class="row" style="gap:8px">${row?`<button class="go" id="crv">${CT.revenge}</button>`:`<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(CT.resMsg(c,k))}" target="_blank" rel="noopener" style="text-decoration:none">${CT.resWa}</a>`}<button class="btn" id="cnw">${CT.another}</button><button class="btn" id="cbk">${CT.back}</button></div>`);
+  $('#cnw').onclick=()=>chBuild();$('#cbk').onclick=()=>{STOP&&STOP();STOP=null;location.hash='desafios'};
+  if(row){$('#crv').onclick=()=>chSendTo(row.from_id,chPack(pos,d.s,d.src));
+   try{await sbf('/rest/v1/challenges?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({result:{c,n:k,w,acc},solved_at:new Date().toISOString()})});row.result={c,n:k,w,acc};chBadge();const e=$('#chm');if(e)e.textContent=CT.resSent(who)}catch(e){toast(authErr(e))}}};
+ stop=timer(d.s,go);setTimeout(()=>{const r=$('#ready');if(r)r.onclick=go},0)}
 let MT=0;const COLS=['#ff6a3d','#0f8f84','#6f5fd6','#c99a06','#c2185b','#2b7bd6'];
 function drawCmp(ppl){const idx=[1,2,4][MT],dates=[...new Set(ppl.flatMap(p=>(p.h||[]).map(r=>r[0])))].sort().slice(-14);const el=$('#ch');
  if(dates.length<1){el.innerHTML='<p class="sub">No daily results in the codes yet. They show up after each person trains and sends a new code.</p>';$('#lg').innerHTML='';return}
@@ -1137,11 +1291,12 @@ function vTemas(){const t=S.theme;$('#v-temas').innerHTML=`<h2>Themes: pieces an
  $$('.slots input').forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;try{IMG[i.dataset.p]=await resize(f,160,'image/png');if(saveImg())re()}catch(x){toast('Couldn’t read that image')}});
  $('#pc').onclick=()=>{ALL.forEach(p=>delete IMG[p]);saveImg();re()};
  $('#tp').onchange=e=>{S.theme.tpl=e.target.value.trim();re()}}
-const VIEWS=['hoje','treino','plano','progresso','temas'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+const VIEWS=['hoje','treino','plano','progresso','desafios','temas'];
+function route(){if(/^#desafio=/.test(location.hash)){const d=chDec(location.hash.slice(9));if(d){chSolve(d,null);return}location.hash='hoje';toast(CT.bad);return}
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoje';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
  if(v!=='treino'){STOP&&STOP();STOP=null;R=null}
- if(v==='hoje')vHoje();if(v==='plano')vPlano();if(v==='progresso')vProg();if(v==='temas')vTemas();if(v==='treino'&&!R&&!STOP)free();chip();updAcb()}
+ if(v==='hoje')vHoje();if(v==='plano')vPlano();if(v==='progresso')vProg();if(v==='desafios')vDes();if(v==='temas')vTemas();if(v==='treino'&&!R&&!STOP)free();chip();updAcb()}
 addEventListener('hashchange',route);applyTheme();B.build();route();
-if(cloudOn()&&AU)cloudSync();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudOn()&&AU)cloudSync()});
+if(cloudOn()&&AU){cloudSync();chPull()}document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudOn()&&AU){cloudSync();chPull().then(()=>{if(location.hash==='#desafios')vDes()})}});
 }
 </script></body></html>
