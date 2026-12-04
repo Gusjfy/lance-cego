@@ -406,22 +406,27 @@ X.open=(p,done)=>{let i=0,hit=0,tot=0,tmo;
  round();return()=>{clearTimeout(tmo);B.onClick=null}};
 // ---------- plan
 const MEM=[[3,8],[4,8],[4,7],[5,7],[5,6],[6,6],[7,6],[7,5],[8,5],[9,5],[10,5],[11,5]];
-const PHASES=[{w:[1,2],t:'Mapa do tabuleiro',g:'Saber onde fica cada casa sem pensar.',x:['Colunas e linhas nos 5 primeiros dias, antes das coordenadas','Coordenadas de brancas (semana 1 com rótulos, depois sem)','Cor das casas sem tabuleiro','Memória de posições reais com 3 a 4 peças','Trajetos curtos do cavalo e primeiras diagonais (semana 2)'],m:'Meta: 20 coordenadas em 30 s e 90% na cor das casas.'},
+const PHASES=[{w:[1,2],t:'Mapa do tabuleiro',g:'Saber onde fica cada casa sem pensar.',x:['Colunas e linhas na semana 1, antes das coordenadas','Coordenadas de brancas (semana 1 com rótulos, depois sem)','Cor das casas sem tabuleiro','Memória de posições reais com 3 a 4 peças','Trajetos curtos do cavalo e primeiras diagonais (semana 2)'],m:'Meta: 20 coordenadas em 30 s e 90% na cor das casas.'},
  {w:[3,4],t:'Geometria',g:'Ver as linhas do tabuleiro: diagonais, saltos do cavalo e o lado das pretas.',x:['Coordenadas de pretas','Diagonais sem tabuleiro','Trajetos do cavalo de até 4 lances','Memória de posições reais com 4 a 5 peças'],m:'Meta: 20 coordenadas de pretas e trajetos no número mínimo de lances.'},
  {w:[5,8],t:'Peças na cabeça',g:'Seguir uma partida só pela notação e guardar posições.',x:['Aberturas às cegas: ler os lances e dizer onde estão as peças','Alcance das peças','Memória com 5 a 7 peças, e por notação a partir da semana 6','Trajetos sem rótulos; coordenadas com lado aleatório'],m:'Meta: acertar 3 de 3 perguntas numa abertura de 10 lances.'},
  {w:[9,12],t:'Jogo às cegas',g:'Jogar partidas inteiras de cabeça.',x:['Partida às cegas diária contra um bot fraco ou contra outra pessoa','Cavalo desviando das casas atacadas pela dama','Aberturas mais longas e memória com 8 a 11 peças'],m:'Meta final: uma partida inteira às cegas contra outra pessoa.'}];
+function estS(t,p){const n=p.n||0,o=12;return t==='lines'||t==='coord'?p.secs+o:t==='color'||t==='diag'?p.secs+o:t==='tour'?(p.max+p.min)*3+o+6:t==='reach'?35:t==='open'?(1.5+p.plies*p.ms/1000+p.q*6+o)*p.rounds:t==='mem'?(p.show+n*6+o)*p.rounds:t==='list'?(p.show+n*7+o)*p.rounds:t==='ext'?p.min*60:40}
+function blk(t,p,reps){const per=estS(t,p)*(t==='tour'||t==='reach'?p.rounds:1);return{t,p,...(reps>1?{reps}:{}),min:Math.max(1,Math.round(per*(reps||1)/60))}}
 function plan(day){const w=Math.min(12,Math.ceil(day/7)),b=[],late=w>=9,mid=w>=6&&w<=8;
- if(day<=5)b.push({t:'lines',p:{secs:30,labels:day<=2,side:'w'},reps:4,min:4});
- b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:day<=5?2:late||mid?2:3,min:day<=5?2:late||mid?2:3});
- if(w<=5)b.push({t:'color',p:{secs:45},...(w<=4?{reps:2,min:3}:{min:2})});
- if(w>=2&&!late)b.push({t:'diag',p:{secs:45},...(w===3||w===4?{reps:2,min:3}:{min:2})});
- if(w>=2)b.push({t:'tour',p:{rounds:w<=4?4:3,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late},min:w<=4?4:3});
- if(w>=5&&!late)b.push({t:'reach',p:{rounds:w===5?4:3,pieces:w<=6?['N','B']:['N','B','R','Q','K'],labels:false},min:w===5?3:2});
- if(w>=5)b.push({t:'open',p:{plies:Math.min(24,8+(w-5)*2),ms:w<8?3200:2400,q:3,rounds:1},min:4});
- const[n0,sh]=MEM[w-1],n=Math.max(2,Math.min(16,n0+(S.boost||0)));
- const r1=day<=5?6:7;b.push({t:'mem',p:{n,show:sh,rounds:late?2:w>=5?3:w===1?r1:w===2?5:4,labels:w<=4},min:late?3:w>=5?4:w===1?(day<=5?10:12):w===2?8:7});
- if(mid||late)b.push({t:'list',p:{n:Math.max(3,n-2),show:sh+6,rounds:1,labels:w<=7},min:2});
- if(late)b.push({t:'ext',p:{min:7},min:7});
+ if(w===1)b.push(blk('lines',{secs:30,labels:day<=2,side:'w'},day<=5?5:4));
+ b.push(blk('coord',{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},w===1?(day<=5?3:4):3));
+ if(w<=5)b.push(blk('color',{secs:45},w===1?4:w<=4?3:2));
+ if(w>=2&&!late)b.push(blk('diag',{secs:45},w<=4?3:2));
+ if(w>=2)b.push(blk('tour',{rounds:w<=4?5:late?3:4,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late}));
+ if(w>=5&&!late)b.push(blk('reach',{rounds:w===5?5:4,pieces:w<=6?['N','B']:['N','B','R','Q','K'],labels:false}));
+ if(w>=5)b.push(blk('open',{plies:Math.min(24,8+(w-5)*2),ms:w<8?3200:2400,q:3,rounds:2}));
+ if(mid||late)b.push(blk('list',{n:0,show:0,rounds:2,labels:w<=7}));
+ if(late)b.push(blk('ext',{min:7}));
+ const[n0,sh]=MEM[w-1],n=Math.max(2,Math.min(16,n0+(S.boost||0))),L=b.find(x=>x.t==='list');
+ if(L)Object.assign(L,blk('list',{n:Math.max(3,n-2),show:sh+6,rounds:2,labels:w<=7}));
+ const rest=1200-b.reduce((a,x)=>a+estS(x.t,x.p)*(x.t==='tour'||x.t==='reach'?x.p.rounds:1)*(x.reps||1),0),per=estS('mem',{n,show:sh,rounds:1});
+ const rounds=Math.max(3,Math.min(14,Math.round(rest/per)));
+ b.splice(L?b.indexOf(L):late?b.length-1:b.length,0,blk('mem',{n,show:sh,rounds,labels:w<=4}));
  return{w,b}}
 const doneDays=()=>Object.keys(S.done).length;
 const planDay=()=>Math.min(84,doneDays()+(S.done[today()]?0:1));
@@ -982,22 +987,27 @@ X.open=(p,done)=>{let i=0,hit=0,tot=0,tmo;
  round();return()=>{clearTimeout(tmo);B.onClick=null}};
 // ---------- plan
 const MEM=[[3,8],[4,8],[4,7],[5,7],[5,6],[6,6],[7,6],[7,5],[8,5],[9,5],[10,5],[11,5]];
-const PHASES=[{w:[1,2],t:'Map of the board',g:'Know where every square is without thinking.',x:['Files and ranks in the first 5 days, before coordinates','Coordinates as White (week 1 with labels, then without)','Square colors with no board','Memory of real positions with 3 to 4 pieces','Short knight routes and first diagonals (week 2)'],m:'Goal: 20 coordinates in 30 s and 90% on square colors.'},
+const PHASES=[{w:[1,2],t:'Map of the board',g:'Know where every square is without thinking.',x:['Files and ranks in week 1, before coordinates','Coordinates as White (week 1 with labels, then without)','Square colors with no board','Memory of real positions with 3 to 4 pieces','Short knight routes and first diagonals (week 2)'],m:'Goal: 20 coordinates in 30 s and 90% on square colors.'},
  {w:[3,4],t:'Geometry',g:'See the lines of the board: diagonals, knight jumps and the Black side.',x:['Coordinates as Black','Diagonals with no board','Knight routes of up to 4 moves','Memory of real positions with 4 to 5 pieces'],m:'Goal: 20 coordinates as Black and routes in the minimum number of moves.'},
  {w:[5,8],t:'Pieces in your head',g:'Follow a game by notation alone and hold positions in memory.',x:['Blindfold openings: read the moves and say where the pieces are','Piece reach','Memory with 5 to 7 pieces, and by notation from week 6','Routes without labels; coordinates with a random side'],m:'Goal: answer 3 of 3 questions in a 10-move opening.'},
  {w:[9,12],t:'Blindfold play',g:'Play whole games in your head.',x:['A daily blindfold game against a weak bot or another person','Knight avoiding squares attacked by the queen','Longer openings and memory with 8 to 11 pieces'],m:'Final goal: a full blindfold game against another person.'}];
+function estS(t,p){const n=p.n||0,o=12;return t==='lines'||t==='coord'?p.secs+o:t==='color'||t==='diag'?p.secs+o:t==='tour'?(p.max+p.min)*3+o+6:t==='reach'?35:t==='open'?(1.5+p.plies*p.ms/1000+p.q*6+o)*p.rounds:t==='mem'?(p.show+n*6+o)*p.rounds:t==='list'?(p.show+n*7+o)*p.rounds:t==='ext'?p.min*60:40}
+function blk(t,p,reps){const per=estS(t,p)*(t==='tour'||t==='reach'?p.rounds:1);return{t,p,...(reps>1?{reps}:{}),min:Math.max(1,Math.round(per*(reps||1)/60))}}
 function plan(day){const w=Math.min(12,Math.ceil(day/7)),b=[],late=w>=9,mid=w>=6&&w<=8;
- if(day<=5)b.push({t:'lines',p:{secs:30,labels:day<=2,side:'w'},reps:4,min:4});
- b.push({t:'coord',p:{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},reps:day<=5?2:late||mid?2:3,min:day<=5?2:late||mid?2:3});
- if(w<=5)b.push({t:'color',p:{secs:45},...(w<=4?{reps:2,min:3}:{min:2})});
- if(w>=2&&!late)b.push({t:'diag',p:{secs:45},...(w===3||w===4?{reps:2,min:3}:{min:2})});
- if(w>=2)b.push({t:'tour',p:{rounds:w<=4?4:3,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late},min:w<=4?4:3});
- if(w>=5&&!late)b.push({t:'reach',p:{rounds:w===5?4:3,pieces:w<=6?['N','B']:['N','B','R','Q','K'],labels:false},min:w===5?3:2});
- if(w>=5)b.push({t:'open',p:{plies:Math.min(24,8+(w-5)*2),ms:w<8?3200:2400,q:3,rounds:1},min:4});
- const[n0,sh]=MEM[w-1],n=Math.max(2,Math.min(16,n0+(S.boost||0)));
- const r1=day<=5?6:7;b.push({t:'mem',p:{n,show:sh,rounds:late?2:w>=5?3:w===1?r1:w===2?5:4,labels:w<=4},min:late?3:w>=5?4:w===1?(day<=5?10:12):w===2?8:7});
- if(mid||late)b.push({t:'list',p:{n:Math.max(3,n-2),show:sh+6,rounds:1,labels:w<=7},min:2});
- if(late)b.push({t:'ext',p:{min:7},min:7});
+ if(w===1)b.push(blk('lines',{secs:30,labels:day<=2,side:'w'},day<=5?5:4));
+ b.push(blk('coord',{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},w===1?(day<=5?3:4):3));
+ if(w<=5)b.push(blk('color',{secs:45},w===1?4:w<=4?3:2));
+ if(w>=2&&!late)b.push(blk('diag',{secs:45},w<=4?3:2));
+ if(w>=2)b.push(blk('tour',{rounds:w<=4?5:late?3:4,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late}));
+ if(w>=5&&!late)b.push(blk('reach',{rounds:w===5?5:4,pieces:w<=6?['N','B']:['N','B','R','Q','K'],labels:false}));
+ if(w>=5)b.push(blk('open',{plies:Math.min(24,8+(w-5)*2),ms:w<8?3200:2400,q:3,rounds:2}));
+ if(mid||late)b.push(blk('list',{n:0,show:0,rounds:2,labels:w<=7}));
+ if(late)b.push(blk('ext',{min:7}));
+ const[n0,sh]=MEM[w-1],n=Math.max(2,Math.min(16,n0+(S.boost||0))),L=b.find(x=>x.t==='list');
+ if(L)Object.assign(L,blk('list',{n:Math.max(3,n-2),show:sh+6,rounds:2,labels:w<=7}));
+ const rest=1200-b.reduce((a,x)=>a+estS(x.t,x.p)*(x.t==='tour'||x.t==='reach'?x.p.rounds:1)*(x.reps||1),0),per=estS('mem',{n,show:sh,rounds:1});
+ const rounds=Math.max(3,Math.min(14,Math.round(rest/per)));
+ b.splice(L?b.indexOf(L):late?b.length-1:b.length,0,blk('mem',{n,show:sh,rounds,labels:w<=4}));
  return{w,b}}
 const doneDays=()=>Object.keys(S.done).length;
 const planDay=()=>Math.min(84,doneDays()+(S.done[today()]?0:1));
