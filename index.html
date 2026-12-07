@@ -418,15 +418,15 @@ function plan(day){const w=Math.min(12,Math.ceil(day/7)),b=[],late=w>=9,mid=w>=6
  b.push(blk('coord',{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},w===1?(day<=5?3:4):3));
  if(w<=5)b.push(blk('color',{secs:45},w===1?4:w<=4?3:2));
  if(w>=2&&!late)b.push(blk('diag',{secs:45},w<=4?3:2));
- if(w>=2)b.push(blk('tour',{rounds:w<=4?5:late?3:4,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late}));
+ if(w>=2)b.push(blk('tour',{rounds:w<=4?5:late?2:4,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late}));
  if(w>=5&&!late)b.push(blk('reach',{rounds:w===5?5:4,pieces:w<=6?['N','B']:['N','B','R','Q','K'],labels:false}));
  if(w>=5)b.push(blk('open',{plies:Math.min(24,8+(w-5)*2),ms:w<8?3200:2400,q:3,rounds:2}));
  if(mid||late)b.push(blk('list',{n:0,show:0,rounds:2,labels:w<=7}));
  if(late)b.push(blk('ext',{min:7}));
- const[n0,sh]=MEM[w-1],n=Math.max(2,Math.min(16,n0+(S.boost||0))),L=b.find(x=>x.t==='list');
- if(L)Object.assign(L,blk('list',{n:Math.max(3,n-2),show:sh+6,rounds:2,labels:w<=7}));
+ const n0=MEM[w-1][0],n=Math.max(2,Math.min(16,n0+(S.boost||0))),sh=Math.round(4+n*(w<=2?5:w<=4?4.5:w<=8?4:3.5)),L=b.find(x=>x.t==='list');
+ if(L)Object.assign(L,blk('list',{n:Math.max(3,n-2),show:Math.round(8+Math.max(3,n-2)*3.5),rounds:2,labels:w<=7}));
  const rest=1200-b.reduce((a,x)=>a+estS(x.t,x.p)*(x.t==='tour'||x.t==='reach'?x.p.rounds:1)*(x.reps||1),0),per=estS('mem',{n,show:sh,rounds:1});
- const rounds=Math.max(3,Math.min(10,Math.round(rest/per)));
+ const rounds=Math.max(late?2:3,Math.min(10,Math.round(rest/per)));
  b.splice(L?b.indexOf(L):late?b.length-1:b.length,0,blk('mem',{n,show:sh,rounds,labels:w<=4}));
  return{w,b}}
 const doneDays=()=>Object.keys(S.done).length;
@@ -469,7 +469,7 @@ function free(){STOP&&STOP();R=null;rbar();setup(false,S.theme.coords);blind(fal
  ['fx','fs','fl','fn','ft'].forEach(id=>{const el=$('#'+id);if(FS[id]!=null&&[...el.options].some(o=>o.value==FS[id]))el.value=FS[id];el.addEventListener('change',()=>{S.free={...(S.free||{}),[id]:el.value};save()})});
  const desc=()=>$('#fd').textContent=EXD[$('#fx').value];$('#fx').addEventListener('change',desc);desc();
  $('#fg').onclick=()=>{const t=$('#fx').value,s=+$('#ft').value,n=+$('#fn').value,lab=$('#fl').value==='1';
-  const p={lines:{secs:s,labels:lab,side:$('#fs').value},coord:{secs:s,labels:lab,side:$('#fs').value},color:{secs:s},diag:{secs:s},reach:{rounds:5,pieces:['N','B','R','Q','K'],labels:lab},tour:{rounds:3,labels:lab,min:2,max:5,queen:n>=8},open:{plies:Math.max(6,Math.min(24,n*2)),ms:2800,q:3,rounds:2},mem:{n,show:Math.min(s,20),rounds:3,labels:lab},list:{n,show:Math.min(s,30),rounds:3,labels:lab}}[t];
+  const p={lines:{secs:s,labels:lab,side:$('#fs').value},coord:{secs:s,labels:lab,side:$('#fs').value},color:{secs:s},diag:{secs:s},reach:{rounds:5,pieces:['N','B','R','Q','K'],labels:lab},tour:{rounds:3,labels:lab,min:2,max:5,queen:n>=8},open:{plies:Math.max(6,Math.min(24,n*2)),ms:2800,q:3,rounds:2},mem:{n,show:Math.min(s,60),rounds:3,labels:lab},list:{n,show:Math.min(s,30),rounds:3,labels:lab}}[t];
   const again=()=>run(t,p,r=>{panel(`<h3>${EXN[t]}</h3><div class="res"><b>${esc(r.line.split(' ')[0])}</b> ${esc(r.line.split(' ').slice(1).join(' '))}${r.rec?'<br>Novo recorde!':''}</div>${r.rx&&r.best?`<p class="sub">Seu recorde nesta configuração: <b>${esc(recVal(r.rx,r.best))}</b> (${esc(recDesc(r.rx))})</p>`:''}<div class="row"><button class="go" id="ag">De novo</button><button class="btn" id="ch">Outro exercício</button></div>${S.done[today()]?'':`<p class="note" style="margin-top:14px">Lembrete: isto não conta para a sequência. <a href="#" id="fto2">Fazer o treino de hoje</a></p>`}`);$('#ag').onclick=again;$('#ch').onclick=free;const f2=$('#fto2');if(f2)f2.onclick=e=>{e.preventDefault();startRoutine()}});again()}}
 // ---------- views
 function chip(){const s=streak();$('#chipn').textContent=s;$('#chip').classList.toggle('off',!S.done[today()]);$('#chip').title=s+' dias seguidos'}
@@ -1000,15 +1000,15 @@ function plan(day){const w=Math.min(12,Math.ceil(day/7)),b=[],late=w>=9,mid=w>=6
  b.push(blk('coord',{secs:30,labels:w<=1,side:w<=2?'w':w<=4?'b':'r'},w===1?(day<=5?3:4):3));
  if(w<=5)b.push(blk('color',{secs:45},w===1?4:w<=4?3:2));
  if(w>=2&&!late)b.push(blk('diag',{secs:45},w<=4?3:2));
- if(w>=2)b.push(blk('tour',{rounds:w<=4?5:late?3:4,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late}));
+ if(w>=2)b.push(blk('tour',{rounds:w<=4?5:late?2:4,labels:w<=4,min:2,max:w<=3?3:w<=6?4:5,queen:late}));
  if(w>=5&&!late)b.push(blk('reach',{rounds:w===5?5:4,pieces:w<=6?['N','B']:['N','B','R','Q','K'],labels:false}));
  if(w>=5)b.push(blk('open',{plies:Math.min(24,8+(w-5)*2),ms:w<8?3200:2400,q:3,rounds:2}));
  if(mid||late)b.push(blk('list',{n:0,show:0,rounds:2,labels:w<=7}));
  if(late)b.push(blk('ext',{min:7}));
- const[n0,sh]=MEM[w-1],n=Math.max(2,Math.min(16,n0+(S.boost||0))),L=b.find(x=>x.t==='list');
- if(L)Object.assign(L,blk('list',{n:Math.max(3,n-2),show:sh+6,rounds:2,labels:w<=7}));
+ const n0=MEM[w-1][0],n=Math.max(2,Math.min(16,n0+(S.boost||0))),sh=Math.round(4+n*(w<=2?5:w<=4?4.5:w<=8?4:3.5)),L=b.find(x=>x.t==='list');
+ if(L)Object.assign(L,blk('list',{n:Math.max(3,n-2),show:Math.round(8+Math.max(3,n-2)*3.5),rounds:2,labels:w<=7}));
  const rest=1200-b.reduce((a,x)=>a+estS(x.t,x.p)*(x.t==='tour'||x.t==='reach'?x.p.rounds:1)*(x.reps||1),0),per=estS('mem',{n,show:sh,rounds:1});
- const rounds=Math.max(3,Math.min(10,Math.round(rest/per)));
+ const rounds=Math.max(late?2:3,Math.min(10,Math.round(rest/per)));
  b.splice(L?b.indexOf(L):late?b.length-1:b.length,0,blk('mem',{n,show:sh,rounds,labels:w<=4}));
  return{w,b}}
 const doneDays=()=>Object.keys(S.done).length;
@@ -1051,7 +1051,7 @@ function free(){STOP&&STOP();R=null;rbar();setup(false,S.theme.coords);blind(fal
  ['fx','fs','fl','fn','ft'].forEach(id=>{const el=$('#'+id);if(FS[id]!=null&&[...el.options].some(o=>o.value==FS[id]))el.value=FS[id];el.addEventListener('change',()=>{S.free={...(S.free||{}),[id]:el.value};save()})});
  const desc=()=>$('#fd').textContent=EXD[$('#fx').value];$('#fx').addEventListener('change',desc);desc();
  $('#fg').onclick=()=>{const t=$('#fx').value,s=+$('#ft').value,n=+$('#fn').value,lab=$('#fl').value==='1';
-  const p={lines:{secs:s,labels:lab,side:$('#fs').value},coord:{secs:s,labels:lab,side:$('#fs').value},color:{secs:s},diag:{secs:s},reach:{rounds:5,pieces:['N','B','R','Q','K'],labels:lab},tour:{rounds:3,labels:lab,min:2,max:5,queen:n>=8},open:{plies:Math.max(6,Math.min(24,n*2)),ms:2800,q:3,rounds:2},mem:{n,show:Math.min(s,20),rounds:3,labels:lab},list:{n,show:Math.min(s,30),rounds:3,labels:lab}}[t];
+  const p={lines:{secs:s,labels:lab,side:$('#fs').value},coord:{secs:s,labels:lab,side:$('#fs').value},color:{secs:s},diag:{secs:s},reach:{rounds:5,pieces:['N','B','R','Q','K'],labels:lab},tour:{rounds:3,labels:lab,min:2,max:5,queen:n>=8},open:{plies:Math.max(6,Math.min(24,n*2)),ms:2800,q:3,rounds:2},mem:{n,show:Math.min(s,60),rounds:3,labels:lab},list:{n,show:Math.min(s,30),rounds:3,labels:lab}}[t];
   const again=()=>run(t,p,r=>{panel(`<h3>${EXN[t]}</h3><div class="res"><b>${esc(r.line.split(' ')[0])}</b> ${esc(r.line.split(' ').slice(1).join(' '))}${r.rec?'<br>New record!':''}</div>${r.rx&&r.best?`<p class="sub">Your record with these settings: <b>${esc(recVal(r.rx,r.best))}</b> (${esc(recDesc(r.rx))})</p>`:''}<div class="row"><button class="go" id="ag">Again</button><button class="btn" id="ch">Another exercise</button></div>${S.done[today()]?'':`<p class="note" style="margin-top:14px">Reminder: this doesn’t count toward your streak. <a href="#" id="fto2">Do today’s training</a></p>`}`);$('#ag').onclick=again;$('#ch').onclick=free;const f2=$('#fto2');if(f2)f2.onclick=e=>{e.preventDefault();startRoutine()}});again()}}
 // ---------- views
 function chip(){const s=streak();$('#chipn').textContent=s;$('#chip').classList.toggle('off',!S.done[today()]);$('#chip').title=s+'-day streak'}
